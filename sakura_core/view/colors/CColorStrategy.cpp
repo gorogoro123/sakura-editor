@@ -19,7 +19,6 @@
 #include "CColor_Heredoc.h"
 #include "doc/layout/CLayout.h"
 #include "doc/CEditDoc.h"
-#include "window/CEditWnd.h"
 #include "types/CTypeSupport.h"
 
 bool _IsPosKeywordHead(std::span<const WCHAR> cStr, int nPos)
@@ -121,16 +120,15 @@ bool SColorStrategyInfo::CheckChangeColor(CColorStrategyPool* pool, std::span<co
 	if( m_pcView->m_bMiniMap ){
 		CTypeSupport cPageViewBg(m_pcView, COLORIDX_PAGEVIEW);
 		if( cPageViewBg.IsDisp() ){
-			CEditView& cActiveView = GetEditWnd().GetActiveView();
 			CLayoutInt curLine = m_pDispPos->GetLayoutLineRef();
 			if( m_colorIdxBackLine == COLORIDX_PAGEVIEW ){
-				if( cActiveView.GetTextArea().GetViewTopLine() <= curLine && curLine < cActiveView.GetTextArea().GetBottomLine() ){
+				if(m_pcView->GetTextArea().GetViewTopLine() <= curLine && curLine < m_pcView->GetTextArea().GetBottomLine() ){
 				}else{
 					m_colorIdxBackLine = COLORIDX_TEXT;
 					bChange = true;
 				}
 			}else if( m_colorIdxBackLine == COLORIDX_TEXT ){
-				if( cActiveView.GetTextArea().GetViewTopLine() <= curLine && curLine < cActiveView.GetTextArea().GetBottomLine() ){
+				if(m_pcView->GetTextArea().GetViewTopLine() <= curLine && curLine < m_pcView->GetTextArea().GetBottomLine() ){
 					m_colorIdxBackLine = COLORIDX_PAGEVIEW;
 					bChange = true;
 				}
@@ -178,7 +176,6 @@ void CColorStrategy::Update()
 
 CColorStrategyPool::CColorStrategyPool()
 {
-	m_pcView = &(CEditWnd::getInstance()->GetView(0));
 	m_pcSelectStrategy = std::make_unique<CColor_Select>();
 	m_pcFoundStrategy = std::make_unique<CColor_Found>();
 	m_vStrategies.emplace_back(std::make_unique<CColor_RegexKeyword>());	// 正規表現キーワード
