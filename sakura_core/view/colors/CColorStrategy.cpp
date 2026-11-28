@@ -88,36 +88,38 @@ bool SColorStrategyInfo::CheckChangeColor(CColorStrategyPool* pool, std::span<co
 	}
 
 	//カーソル行背景色
-	CTypeSupport cCaretLineBg(m_pcView, COLORIDX_CARETLINEBG);
-	if( cCaretLineBg.IsDisp() && !m_pcView->m_bMiniMap ){
-		if(m_colorIdxBackLine==COLORIDX_CARETLINEBG){
-			if( m_pDispPos->GetLayoutLineRef() != m_pcView->GetCaret().GetCaretLayoutPos().GetY2() ){
-				m_colorIdxBackLine = COLORIDX_TEXT;
-				bChange = true;
-			}
-		}else{
-			if( m_pDispPos->GetLayoutLineRef() == m_pcView->GetCaret().GetCaretLayoutPos().GetY2() ){
-				m_colorIdxBackLine = COLORIDX_CARETLINEBG;
-				bChange = true;
-			}
-		}
-	}
-	//偶数行の背景色
-	CTypeSupport cEvenLineBg(m_pcView, COLORIDX_EVENLINEBG);
-	if( cEvenLineBg.IsDisp() && !m_pcView->m_bMiniMap && m_colorIdxBackLine != COLORIDX_CARETLINEBG ){
-		if( m_colorIdxBackLine == COLORIDX_EVENLINEBG ){
-			if( m_pDispPos->GetLayoutLineRef() % 2 == 0 ){
-				m_colorIdxBackLine = COLORIDX_TEXT;
-				bChange = true;
-			}
-		}else{
-			if( m_pDispPos->GetLayoutLineRef() % 2 == 1 ){
-				m_colorIdxBackLine = COLORIDX_EVENLINEBG;
-				bChange = true;
+	if (!m_pcView->m_bMiniMap) {
+		CTypeSupport cCaretLineBg(m_pcView, COLORIDX_CARETLINEBG);
+		if( cCaretLineBg.IsDisp()  ){
+			if(m_colorIdxBackLine==COLORIDX_CARETLINEBG){
+				if( m_pDispPos->GetLayoutLineRef() != m_pcView->GetCaret().GetCaretLayoutPos().GetY2() ){
+					m_colorIdxBackLine = COLORIDX_TEXT;
+					bChange = true;
+				}
+			}else{
+				if( m_pDispPos->GetLayoutLineRef() == m_pcView->GetCaret().GetCaretLayoutPos().GetY2() ){
+					m_colorIdxBackLine = COLORIDX_CARETLINEBG;
+					bChange = true;
+				}
 			}
 		}
-	}
-	if( m_pcView->m_bMiniMap ){
+
+		//偶数行の背景色
+		CTypeSupport cEvenLineBg(m_pcView, COLORIDX_EVENLINEBG);
+		if( cEvenLineBg.IsDisp() && m_colorIdxBackLine != COLORIDX_CARETLINEBG ){
+			if( m_colorIdxBackLine == COLORIDX_EVENLINEBG ){
+				if( m_pDispPos->GetLayoutLineRef() % 2 == 0 ){
+					m_colorIdxBackLine = COLORIDX_TEXT;
+					bChange = true;
+				}
+			}else{
+				if( m_pDispPos->GetLayoutLineRef() % 2 == 1 ){
+					m_colorIdxBackLine = COLORIDX_EVENLINEBG;
+					bChange = true;
+				}
+			}
+		}
+	} else {
 		CTypeSupport cPageViewBg(m_pcView, COLORIDX_PAGEVIEW);
 		if( cPageViewBg.IsDisp() ){
 			CLayoutInt curLine = m_pDispPos->GetLayoutLineRef();
