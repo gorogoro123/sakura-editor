@@ -1067,7 +1067,7 @@ bool CEditView::DrawLayoutLine(SColorStrategyInfo* pInfo)
 		CLayoutInt nDrawX = pInfo->m_pDispPos->GetDrawCol(); // Layout
 		const int nDrawBlockLen = 1000; // ExtTextOutの長さ制限にかからない適当な値
 		int nPosTo = pcLayout->GetLogicOffset() + pcLayout->GetLengthWithEOL();
-		CFigureManager* pcFigureManager = CFigureManager::getInstance();
+		CFigureManager* pcFigureManager = GetDocument()->GetCFigureManager();
 		FigureRenderType prevRenderType = CFigure_Text::RenderType_None;
 		CColorStrategyPool* pool = GetDocument()->GetColorStrategyPool();
 		pool->SetCurrentView(this);
