@@ -17,8 +17,6 @@
 #include "CColor_KeywordSet.h"
 #include "CColor_Found.h"
 #include "CColor_Heredoc.h"
-#include "doc/layout/CLayout.h"
-#include "doc/CEditDoc.h"
 #include "types/CTypeSupport.h"
 
 bool _IsPosKeywordHead(std::span<const WCHAR> cStr, int nPos)
@@ -166,10 +164,9 @@ void SColorStrategyInfo::DoChangeColor(CColor3Setting *pcColor)
 	*pcColor = m_cIndex;
 }
 
-void CColorStrategy::Update()
+void CColorStrategy::Update(const STypeConfig* pTypeData)
 {
-	const CEditDoc* pCEditDoc = GetDocument();
-	m_pTypeData = &pCEditDoc->m_cDocType.GetDocumentAttribute();
+	m_pTypeData = pTypeData;
 }
 
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
@@ -190,9 +187,6 @@ CColorStrategyPool::CColorStrategyPool()
 	m_vStrategies.emplace_back(std::make_unique<CColor_Url>());				// URL
 	m_vStrategies.emplace_back(std::make_unique<CColor_Numeric>());			// 半角数字
 	m_vStrategies.emplace_back(std::make_unique<CColor_KeywordSet>());		// キーワードセット
-
-	// 設定更新
-	OnChangeSetting();
 }
 
 CColorStrategyPool::~CColorStrategyPool()
@@ -253,14 +247,14 @@ void CColorStrategyPool::CheckColorMODE(
 
 /*! 設定更新
 */
-void CColorStrategyPool::OnChangeSetting()
+void CColorStrategyPool::OnChangeSetting(const STypeConfig* pTypeData)
 {
 	m_vStrategiesDisp.clear();
 
-	m_pcSelectStrategy->Update();
-	m_pcFoundStrategy->Update();
+	m_pcSelectStrategy->Update(pTypeData);
+	m_pcFoundStrategy->Update(pTypeData);
 	for (auto& strategy : m_vStrategies) {
-		strategy->Update();
+		strategy->Update(pTypeData);
 
 		// 色分け表示対象であれば登録
 		if(strategy->Disp()){
@@ -277,7 +271,6 @@ void CColorStrategyPool::OnChangeSetting()
 	m_pcDoubleQuote = static_cast<CColor_DoubleQuote*>(GetStrategyByColor(COLORIDX_WSTRING));	// ダブルクォーテーション文字列
 
 	// 色分けをしない場合に、処理をスキップできるように確認する
-	const STypeConfig& type = GetDocument()->m_cDocType.GetDocumentAttribute();
 	EColorIndexType bSkipColorTypeTable[] = {
 		COLORIDX_DIGIT,
 		COLORIDX_COMMENT,
@@ -304,26 +297,26 @@ void CColorStrategyPool::OnChangeSetting()
 			nKeyword1 = n;
 		}
 		if( COLORIDX_KEYWORD1 <= bSkipColorTypeTable[n] && bSkipColorTypeTable[n] <= COLORIDX_KEYWORD10 ){
-			if( type.m_nKeyWordSetIdx[n - nKeyword1] == -1 ){
+			if( pTypeData->m_nKeyWordSetIdx[n - nKeyword1] == -1 ){
 				bUnuseKeyword = true; // -1以降は無効
 			}
-			if( !bUnuseKeyword && type.m_ColorInfoArr[bSkipColorTypeTable[n]].m_bDisp ){
+			if( !bUnuseKeyword && pTypeData->m_ColorInfoArr[bSkipColorTypeTable[n]].m_bDisp ){
 				m_bSkipBeforeLayoutGeneral = false;
 				break;
 			}
-		}else if( type.m_ColorInfoArr[bSkipColorTypeTable[n]].m_bDisp ){
+		}else if( pTypeData->m_ColorInfoArr[bSkipColorTypeTable[n]].m_bDisp ){
 			m_bSkipBeforeLayoutGeneral = false;
 			break;
 		}
 	}
 	if( m_bSkipBeforeLayoutGeneral ){
-		if( type.m_bUseRegexKeyword ){
+		if( pTypeData->m_bUseRegexKeyword ){
 			m_bSkipBeforeLayoutGeneral = false;
 		}
 	}
 	m_bSkipBeforeLayoutFound = true;
 	for(int n = COLORIDX_SEARCH; n <= COLORIDX_SEARCHTAIL; n++ ){
-		if( type.m_ColorInfoArr[n].m_bDisp ){
+		if( pTypeData->m_ColorInfoArr[n].m_bDisp ){
 			m_bSkipBeforeLayoutFound = false;
 			break;
 		}

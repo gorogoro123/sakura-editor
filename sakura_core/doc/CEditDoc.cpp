@@ -191,7 +191,6 @@ BOOL CEditDoc::Create(CEditWnd& cEditWnd)
 	m_pcAutoSaveAgent = std::make_unique<CAutoSaveAgent>(*this);
 	m_pcAutoReloadAgent = std::make_unique<CAutoReloadAgent>(*this, cEditWnd);
 	m_pcDocLocker = std::make_unique<CDocLocker>(*this);
-	m_pColorStrategyPool = std::make_unique<CColorStrategyPool>();
 
 	// レイアウト管理情報の初期化
 	m_cLayoutMgr.Create( this, &m_cDocLineMgr );
@@ -207,6 +206,9 @@ BOOL CEditDoc::Create(CEditWnd& cEditWnd)
 		nMaxLineKetas = CKetaXInt(MAXLINEKETAS);
 	}
 	m_cLayoutMgr.SetLayoutInfo( true, false, ref, ref.m_nTabSpace, ref.m_nTsvMode, nMaxLineKetas, CLayoutXInt(1), nullptr );
+
+	m_pColorStrategyPool = std::make_unique<CColorStrategyPool>();
+	m_pColorStrategyPool->OnChangeSetting(&ref);
 
 	//	自動保存の設定	//	Aug, 21, 2000 genta
 	m_pcAutoSaveAgent->ReloadAutoSaveParam();

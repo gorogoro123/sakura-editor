@@ -6,8 +6,6 @@
 */
 #include "view/CEditView.h" // SColorStrategyInfo
 #include "CColor_Comment.h"
-#include "doc/layout/CLayout.h"
-#include "doc/CEditDoc.h"
 
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //                        行コメント                           //
@@ -44,10 +42,9 @@ bool CColor_LineComment::EndColor([[maybe_unused]] CEditView* pcView, std::span<
 //                    ブロックコメント１                       //
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 
-void CColor_BlockComment::Update()
+void CColor_BlockComment::Update(const STypeConfig* pTypeData)
 {
-	const CEditDoc* pCEditDoc = GetDocument();
-	m_pTypeData = &pCEditDoc->m_cDocType.GetDocumentAttribute();
+	m_pTypeData = pTypeData;
 	m_pcBlockComment = &m_pTypeData->m_cBlockComments[m_nType - COLORIDX_BLOCK1];
 }
 

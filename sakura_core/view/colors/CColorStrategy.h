@@ -13,7 +13,6 @@
 #include "view/DispPos.h"
 
 struct DispPos;
-
 class CColorStrategy;
 class CColor_Found;
 class CColor_Select;
@@ -23,6 +22,7 @@ class CColor_SingleQuote;
 class CColor_DoubleQuote;
 class CColor_Heredoc;
 class CEditView;
+struct STypeConfig;
 class CColorStrategyPool;
 
 bool _IsPosKeywordHead(std::span<const WCHAR> cStr, int nPos);
@@ -141,7 +141,7 @@ public:
 	virtual void OnStartScanLogic([[maybe_unused]] CEditView* pcView){}
 
 	//! 設定更新
-	virtual void Update();
+	virtual void Update(const STypeConfig* pTypeData);
 
 	//#######ラップ
 	static EColorIndexType GetStrategyColorSafe(const CColorStrategy *strategy) {
@@ -187,7 +187,7 @@ public:
 	bool IsSkipBeforeLayout(bool bCurSrchKeyMark);	// レイアウトが行頭からチェックしなくていいか判定
 
 	//設定変更
-	void OnChangeSetting();
+	void OnChangeSetting(const STypeConfig* pTypeData);
 
 	//ビューの設定・取得
 	CEditView* GetCurrentView() const noexcept { return m_pcView; }

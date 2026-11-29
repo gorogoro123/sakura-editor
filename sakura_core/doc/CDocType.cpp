@@ -57,7 +57,8 @@ void CDocType::SetDocumentType(CTypeConfig type, bool force, bool bTypeOnly )
 
 	// タイプ別設定更新を反映
 	CColorStrategyPool* pool = m_pcDocRef->GetColorStrategyPool();
-	pool->OnChangeSetting();
+	const STypeConfig* pTypeData = &m_pcDocRef->m_cDocType.GetDocumentAttribute();
+	pool->OnChangeSetting(pTypeData);
 	CFigureManager::getInstance()->OnChangeSetting();
 	this->SetDocumentIcon();	// Sep. 11, 2002 genta
 	m_pcDocRef->SetBackgroundImage();

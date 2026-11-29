@@ -7,8 +7,6 @@
 #include "view/CEditView.h" // SColorStrategyInfo
 #include "CColor_Url.h"
 #include "parse/CWordParse.h"
-#include "doc/CEditDoc.h"
-#include "doc/layout/CLayout.h"
 #include "types/CTypeSupport.h"
 
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //

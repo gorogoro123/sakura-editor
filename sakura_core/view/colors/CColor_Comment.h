@@ -10,6 +10,7 @@
 #include "view/colors/CColorStrategy.h"
 
 class CEditView;
+struct STypeConfig;
 
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //                        行コメント                           //
@@ -42,7 +43,7 @@ public:
 class CColor_BlockComment final : public CColorStrategy{
 public:
 	CColor_BlockComment(EColorIndexType nType) : m_nType(nType) {}
-	void Update() override;
+	void Update(const STypeConfig* pTypeData) override;
 	EColorIndexType GetStrategyColor() const override{ return m_nType; }
 	void InitStrategyStatus() override{ m_nCOMMENTEND = 0; }
 	bool BeginColor(CEditView* pcView, std::span<const WCHAR> cStr, int nPos) override;

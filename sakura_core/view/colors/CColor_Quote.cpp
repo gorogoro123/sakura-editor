@@ -5,7 +5,6 @@
 	SPDX-License-Identifier: Zlib
 */
 #include "view/CEditView.h" // SColorStrategyInfo
-#include "doc/CEditDoc.h"
 #include "CColor_Quote.h"
 
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
@@ -27,10 +26,9 @@ public:
 	}
 };
 
-void CColor_Quote::Update()
+void CColor_Quote::Update(const STypeConfig* pTypeData)
 {
-	const CEditDoc* pCEditDoc = GetDocument();
-	m_pTypeData = &pCEditDoc->m_cDocType.GetDocumentAttribute();
+	m_pTypeData = pTypeData;
 	m_nStringType = m_pTypeData->m_nStringType;
 	EStringLiteralType nEspaceTypeList[] = {
 		STRING_LITERAL_CPP,

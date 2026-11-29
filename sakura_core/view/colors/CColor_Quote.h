@@ -10,6 +10,7 @@
 #include "view/colors/CColorStrategy.h"
 
 class CEditView;
+struct STypeConfig;
 
 class CColor_Quote : public CColorStrategy{
 public:
@@ -18,7 +19,7 @@ public:
 		m_szQuote[1] = cQuote;
 		m_szQuote[2] = cQuote;
 	}
-	void Update() override;
+	void Update(const STypeConfig* pTypeData) override;
 	CLayoutColorInfo* GetStrategyColorInfo() const override;
 	void InitStrategyStatus() override{ m_nCOMMENTEND = -1; }
 	void SetStrategyColorInfo(const CLayoutColorInfo*) override;
