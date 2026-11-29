@@ -61,6 +61,7 @@
 #include "view/colors/CColorStrategy.h"
 #include "view/CMiniMapView.h"
 #include "cmd/COpeBlk.h"
+#include "view/figures/CFigureManager.h"
 
 #define IDT_ROLLMOUSE	1
 
@@ -209,6 +210,7 @@ BOOL CEditDoc::Create(CEditWnd& cEditWnd)
 
 	m_pColorStrategyPool = std::make_unique<CColorStrategyPool>();
 	m_pColorStrategyPool->OnChangeSetting(&ref);
+	m_pCFigureManager = std::make_unique<CFigureManager>();
 
 	//	自動保存の設定	//	Aug, 21, 2000 genta
 	m_pcAutoSaveAgent->ReloadAutoSaveParam();

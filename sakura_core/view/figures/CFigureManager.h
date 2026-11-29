@@ -8,15 +8,13 @@
 #pragma once
 
 #include <vector>
-#include "util/design_template.h"
 #include "CFigureStrategy.h"
 
-class CFigureManager final : public TSingleton<CFigureManager>{
-	friend TSingleton<CFigureManager>;
+class CFigureManager {
+public:
 	CFigureManager();
 	~CFigureManager();
 
-public:
 	//! 描画するCFigureを取得
 	//	@param	pText	対象文字列の先頭
 	//	@param	nTextLen	pTextから行末までの長さ(ただしCRLF==2)

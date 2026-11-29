@@ -44,6 +44,7 @@ class CEditWnd; // Sep. 10, 2002 genta
 struct EditInfo; // 20050705 aroka
 class CFuncInfoArr;
 class CColorStrategyPool;
+class CFigureManager;
 class CCodeChecker;
 
 /*!
@@ -101,6 +102,7 @@ public:
 	void SetAllEol(CEol cEol);
 
 	CColorStrategyPool* GetColorStrategyPool() const noexcept { return m_pColorStrategyPool.get(); }
+	CFigureManager* GetCFigureManager() const noexcept { return m_pCFigureManager.get(); }
 
 	// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 	//                       メンバ変数群                          //
@@ -160,6 +162,7 @@ public:
 private:
 	CEditWnd* 		m_pcEditWnd = nullptr;
 	std::unique_ptr<CColorStrategyPool> m_pColorStrategyPool;
+	std::unique_ptr<CFigureManager> m_pCFigureManager;
 };
 
 CEditDoc* GetDocument() noexcept;
