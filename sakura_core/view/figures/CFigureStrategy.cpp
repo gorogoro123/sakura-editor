@@ -13,12 +13,10 @@
 #include "charset/charcode.h"
 #include "types/CTypeSupport.h"
 #include "apiwrap/StdApi.h"
-#include "doc/CEditDoc.h"
 
-void CFigure::Update()
+void CFigure::Update(const STypeConfig* pTypeData)
 {
-	CEditDoc* pCEditDoc = GetDocument();
-	m_pTypeData = &pCEditDoc->m_cDocType.GetDocumentAttribute();
+	m_pTypeData = pTypeData;
 }
 
 FigureRenderType CFigure_Text::GetRenderType(SColorStrategyInfo* pInfo)
@@ -137,6 +135,18 @@ bool CFigureSpace::DrawImp(SColorStrategyInfo* pInfo)
 		pInfo->GetPosInLogic()
 		);
 	return true;
+}
+
+void CFigureSpace::Update(const STypeConfig* pTypeData)
+{
+	CFigure::Update(pTypeData);
+
+	EColorIndexType nColorIndex = GetColorIdx();
+	if( m_pTypeData->m_ColorInfoArr[nColorIndex].m_bDisp ){
+		m_nDispColorIndex = nColorIndex;
+	}else{
+		m_nDispColorIndex = COLORIDX_TEXT;
+	}
 }
 
 bool CFigureSpace::DrawImp_StyleSelect(SColorStrategyInfo* pInfo)

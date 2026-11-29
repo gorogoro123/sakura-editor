@@ -10,6 +10,8 @@
 #include <vector>
 #include "view/colors/CColorStrategy.h" //SColorStrategyInfo
 
+struct STypeConfig;
+
 //$$レイアウト構築フロー(DoLayout)も CFigure で行うと整理しやすい
 class CFigure{
 public:
@@ -21,7 +23,7 @@ public:
 	virtual bool Disp() const = 0;
 
 	//! 設定更新
-	virtual void Update();
+	virtual void Update(const STypeConfig* pTypeData);
 
 protected:
 	const STypeConfig* m_pTypeData;
@@ -72,17 +74,7 @@ public:
 		return m_pTypeData->m_ColorInfoArr[nColorIndex].m_bDisp;
 	}
 
-	void Update() override
-	{
-		CFigure::Update();
-
-		EColorIndexType nColorIndex = GetColorIdx();
-		if( m_pTypeData->m_ColorInfoArr[nColorIndex].m_bDisp ){
-			m_nDispColorIndex = nColorIndex;
-		}else{
-			m_nDispColorIndex = COLORIDX_TEXT;
-		}
-	}
+	void Update(const STypeConfig* pTypeData) override;
 
 protected:
 	EColorIndexType GetDispColorIdx() const{ return m_nDispColorIndex; }

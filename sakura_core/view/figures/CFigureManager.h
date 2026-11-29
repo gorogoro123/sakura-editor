@@ -21,7 +21,7 @@ public:
 	CFigure& GetFigure(const wchar_t* pText, int nTextLen);
 
 	// 設定変更
-	void OnChangeSetting();
+	void OnChangeSetting(const STypeConfig* pTypeData);
 
 private:
 	std::vector<std::unique_ptr<CFigure>>	m_vFigures;

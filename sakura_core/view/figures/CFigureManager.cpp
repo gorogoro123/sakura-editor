@@ -23,8 +23,6 @@ CFigureManager::CFigureManager()
 	m_vFigures.emplace_back(std::make_unique<CFigure_Eol>());
 	m_vFigures.emplace_back(std::make_unique<CFigure_CtrlCode>());
 	m_vFigures.emplace_back(std::make_unique<CFigure_Text>());
-
-	OnChangeSetting();
 }
 
 CFigureManager::~CFigureManager() = default;
@@ -44,12 +42,12 @@ CFigure& CFigureManager::GetFigure(const wchar_t* pText, int nTextLen)
 
 /*! 設定更新
 */
-void CFigureManager::OnChangeSetting()
+void CFigureManager::OnChangeSetting(const STypeConfig* pTypeData)
 {
 	m_vFiguresDisp.clear();
 
 	for(auto& figure : m_vFigures){
-		figure->Update();
+		figure->Update(pTypeData);
 		// 色分け表示対象のみを登録
 		if( figure->Disp() ){
 			m_vFiguresDisp.push_back(figure.get());

@@ -211,6 +211,7 @@ BOOL CEditDoc::Create(CEditWnd& cEditWnd)
 	m_pColorStrategyPool = std::make_unique<CColorStrategyPool>();
 	m_pColorStrategyPool->OnChangeSetting(&ref);
 	m_pCFigureManager = std::make_unique<CFigureManager>();
+	m_pCFigureManager->OnChangeSetting(&ref);
 
 	//	自動保存の設定	//	Aug, 21, 2000 genta
 	m_pcAutoSaveAgent->ReloadAutoSaveParam();
