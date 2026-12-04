@@ -827,3 +827,8 @@ void CViewSelect::PrintSelectionInfoMsg() const
 	const_cast<CEditView*>(pView)->GetCaret().m_bClearStatus = false;
 	GetEditWnd().m_cStatusBar.SendStatusMessage2( msg );
 }
+
+CEditWnd& CViewSelect::GetEditWnd() const
+{
+	return m_pcEditView->m_cEditWnd;
+}

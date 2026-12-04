@@ -137,6 +137,7 @@ public:
 private:
 	//参照
 	CEditView*	m_pcEditView;
+	CEditWnd& GetEditWnd() const;
 
 public:
 
