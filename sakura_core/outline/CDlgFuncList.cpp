@@ -3380,8 +3380,9 @@ void CDlgFuncList::DoMenu( POINT pt, HWND hwndFrom )
 /** 現在の設定に応じて表示を刷新する
 	@date 2010.06.05 ryoji 新規作成
 */
-void CDlgFuncList::Refresh( )
+void CDlgFuncList::Refresh(CEditView* pcEditView)
 {
+	m_lParam = (LPARAM)pcEditView;
 	CEditWnd* pcEditWnd = &GetEditWnd();
 	BOOL bReloaded = ChangeLayout( OUTLINE_LAYOUT_FILECHANGED );	// 現在設定に従ってアウトライン画面を再配置する
 	if( !bReloaded && GetHwnd() ){
@@ -3410,8 +3411,8 @@ bool CDlgFuncList::ChangeLayout( int nId )
 		DISALLOW_COPY_AND_ASSIGN(SAutoSwitch);
 	} SAutoSwitch( &m_bInChangeLayout );	// 処理中は m_bInChangeLayout フラグを ON にしておく
 
-	CEditDoc* pDoc = GetDocument();
-	m_nDocType = pDoc->m_cDocType.GetDocumentType().GetIndex();
+	CEditView* pcEditView = (CEditView*)m_lParam;
+	m_nDocType = pcEditView->GetDocument()->m_cDocType.GetDocumentType().GetIndex();
 	CDocTypeManager().GetTypeConfig( CTypeConfig(m_nDocType), m_type );
 
 	BOOL bDockDisp = ProfDockDisp();
@@ -3424,7 +3425,6 @@ bool CDlgFuncList::ChangeLayout( int nId )
 				if( nId == OUTLINE_LAYOUT_FILECHANGED ) return false;	// ファイル切替ではフローティングは開かない（従来互換）
 			}
 			// ※ 裏では一時的に Disable 化しておいて開く（タブモードでの不正な画面切り替え抑止）
-			CEditView* pcEditView = &GetEditWnd().GetActiveView();
 			if( nId == OUTLINE_LAYOUT_BACKGROUND ) ::EnableWindow( GetEditWnd().GetHwnd(), FALSE );
 			if( m_nOutlineType == OUTLINE_DEFAULT ){
 				bool bType = (ProfDockSet() != 0);
@@ -3443,7 +3443,6 @@ bool CDlgFuncList::ChangeLayout( int nId )
 	}else{	// 現在は表示
 		EDockSide eDockSideOld = GetDockSide();
 
-		CEditView* pcEditView = (CEditView*)m_lParam;
 		if( !bDockDisp ){	// 新設定は非表示
 			if( eDockSideOld <= DOCKSIDE_FLOAT ){	// 現在はフローティング
 				if( nId == OUTLINE_LAYOUT_BACKGROUND ) return false;	// 裏ではフローティングは閉じない（従来互換）

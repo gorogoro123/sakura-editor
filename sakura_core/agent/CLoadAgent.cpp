@@ -192,7 +192,7 @@ ELoadResult CLoadAgent::OnLoad(const SLoadInfo& sLoadInfo)
 	// 起動と同時に読む場合は予めアウトライン解析画面を配置しておく
 	// （ファイル読み込み開始とともにビューが表示されるので、あとで配置すると画面のちらつきが大きいの）
 	if( !m_cEditWnd.m_cDlgFuncList.m_bEditWndReady ){
-		m_cEditWnd.m_cDlgFuncList.Refresh();
+		m_cEditWnd.m_cDlgFuncList.Refresh(&m_cEditWnd.GetActiveView());
 		HWND hEditWnd = m_cEditWnd.GetHwnd();
 		if( !::IsIconic( hEditWnd ) && m_cEditWnd.m_cDlgFuncList.GetHwnd() ){
 			RECT rc;

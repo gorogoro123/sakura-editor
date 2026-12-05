@@ -173,13 +173,13 @@ bool CNormalProcess::InitializeProcess()
 		// 文字コードを有効とする Uchi 2008/6/8
 		// 2010.06.16 Moca アウトプットは CCommnadLineで -TYPE=output 扱いとする
 		pEditWnd->SetDocumentTypeWhenCreate( fi.m_nCharCode, false, nType );
-		pEditWnd->m_cDlgFuncList.Refresh();	// アウトラインを表示する
+		pEditWnd->m_cDlgFuncList.Refresh(&pEditWnd->GetActiveView());	// アウトラインを表示する
 	}
 	else if( bGrepMode ){
 		/* GREP */
 		// 2010.06.16 Moca Grepでもオプション指定を適用
 		pEditWnd->SetDocumentTypeWhenCreate( fi.m_nCharCode, false, nType );
-		pEditWnd->m_cDlgFuncList.Refresh();	// アウトラインを予め表示しておく
+		pEditWnd->m_cDlgFuncList.Refresh(&pEditWnd->GetActiveView());	// アウトラインを予め表示しておく
 		HWND hEditWnd = pEditWnd->GetHwnd();
 		if( !::IsIconic( hEditWnd ) && pEditWnd->m_cDlgFuncList.GetHwnd() ){
 			RECT rc;
@@ -217,7 +217,7 @@ bool CNormalProcess::InitializeProcess()
 				gi.bGrepPaste,
 				gi.bGrepBackup
 			);
-			pEditWnd->m_cDlgFuncList.Refresh();	// アウトラインを再解析する
+			pEditWnd->m_cDlgFuncList.Refresh(&pEditWnd->GetActiveView());	// アウトラインを再解析する
 		}
 		else{
 			CAppNodeManager::getInstance()->GetNoNameNumber( pEditWnd->GetHwnd() );
@@ -267,7 +267,7 @@ bool CNormalProcess::InitializeProcess()
 				// 自分はGrepでない
 				pEditDoc->SetCurDirNotitle();
 			}
-			pEditWnd->m_cDlgFuncList.Refresh();	// アウトラインを再解析する
+			pEditWnd->m_cDlgFuncList.Refresh(&pEditWnd->GetActiveView());	// アウトラインを再解析する
 		}
 
 		//プラグイン：EditorStartイベント実行
