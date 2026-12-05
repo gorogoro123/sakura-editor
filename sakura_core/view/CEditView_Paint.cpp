@@ -759,6 +759,7 @@ void CEditView::OnPaint2( HDC _hdc, PAINTSTRUCT *pPs, BOOL bDrawFromComptibleBmp
 			//1行描画（行番号のみ）
 			GetTextDrawer().DispLineNumber(
 				gr,
+				cLayoutMgr,
 				sPos.GetLayoutLineRef(),
 				sPos.GetDrawPos().y
 			);
@@ -1023,8 +1024,10 @@ bool CEditView::DrawLayoutLine(SColorStrategyInfo* pInfo)
 	// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 	//                        行番号描画                           //
 	// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
+	CLayoutMgr& cLayoutMgr = GetDocument()->m_cLayoutMgr;
 	GetTextDrawer().DispLineNumber(
 		pInfo->m_gr,
+		cLayoutMgr,
 		pInfo->m_pDispPos->GetLayoutLineRef(),
 		pInfo->m_pDispPos->GetDrawPos().y
 	);
