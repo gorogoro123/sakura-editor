@@ -334,12 +334,13 @@ void CTextDrawer::DispWrapLine(
 
 void CTextDrawer::DispLineNumber(
 	CGraphics&		gr,
+	const CLayoutMgr& cLayoutMgr,
 	CLayoutInt		nLineNum,
 	int				y
 ) const
 {
 	//$$ 高速化：SearchLineByLayoutYにキャッシュを持たせる
-	const CLayout*	pcLayout = GetDocument()->m_cLayoutMgr.SearchLineByLayoutY( nLineNum );
+	const CLayout*	pcLayout = cLayoutMgr.SearchLineByLayoutY( nLineNum );
 
 	const CEditView* pView=m_pEditView;
 	const STypeConfig* pTypes=&pView->m_pcEditDoc->m_cDocType.GetDocumentAttribute();

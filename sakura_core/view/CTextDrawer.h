@@ -7,14 +7,14 @@
 */
 #pragma once
 
+#include "DispPos.h"
+
 class CTextMetrics;
 class CTextArea;
 class CViewFont;
 class CEol;
 class CEditView;
 class CLayout;
-#include "DispPos.h"
-
 class CGraphics;
 
 class CTextDrawer{
@@ -47,7 +47,7 @@ public:
 	void DispWrapLine( CGraphics& gr, int nTop, int nBottom ) const;
 
 	// -- -- 行番号 -- -- //
-	void DispLineNumber( CGraphics& gr, CLayoutInt nLineNum, int y ) const;		// 行番号表示
+	void DispLineNumber( CGraphics& gr, const CLayoutMgr& cLayoutMgr, CLayoutInt nLineNum, int y ) const;		// 行番号表示
 
 private:
 	const CEditView* m_pEditView;
