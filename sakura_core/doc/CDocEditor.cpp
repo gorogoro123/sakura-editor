@@ -21,8 +21,9 @@
 #include "CEditApp.h"
 
 CDocEditor::CDocEditor(CEditDoc* pcDoc)
-: m_pcDocRef(pcDoc)
-, m_cNewLineCode( EEolType::cr_and_lf )		//	New Line Type
+: CDocListener(*pcDoc),
+m_pcDocRef(pcDoc),
+m_cNewLineCode( EEolType::cr_and_lf )		//	New Line Type
 {
 }
 

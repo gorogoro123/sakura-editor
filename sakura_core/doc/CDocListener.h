@@ -23,6 +23,7 @@
 #include "types/CType.h"
 #include "util/relation_tool.h"
 
+class CEditDoc;
 class CDocListener;
 
 //###
@@ -153,7 +154,7 @@ private:
 //Listenerは1つのSubjectを観察する
 class CDocListener : public CListenerT<CDocSubject>{
 public:
-	explicit CDocListener(CDocSubject* pcDoc = nullptr);
+	explicit CDocListener(CDocSubject &cdoc);
 	~CDocListener() override;
 
 	// -- -- 各種イベント -- -- //

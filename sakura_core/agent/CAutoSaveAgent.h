@@ -55,10 +55,7 @@ private:
 
 class CAutoSaveAgent : public CDocListener{
 public:
-	CAutoSaveAgent(CEditDoc &cEditDoc)
-	: m_cEditDoc(cEditDoc)
-	{
-	}
+	CAutoSaveAgent(CEditDoc &cEditDoc);
 	void CheckAutoSave();
 	void ReloadAutoSaveParam();	//!< 設定をSharedAreaから読み出す
 

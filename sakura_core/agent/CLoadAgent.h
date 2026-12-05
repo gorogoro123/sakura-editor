@@ -14,11 +14,7 @@ class CEditWnd;
 
 class CLoadAgent : public CDocListener{
 public:
-	explicit CLoadAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
-	:m_cEditDoc(cEditDoc),
-	m_cEditWnd(cEditWnd)
-	{
-	}
+	explicit CLoadAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd);
 	ECallbackResult OnCheckLoad(SLoadInfo* pLoadInfo) override;
 	void OnBeforeLoad(SLoadInfo* sLoadInfo) override;
 	ELoadResult OnLoad(const SLoadInfo& sLoadInfo) override;

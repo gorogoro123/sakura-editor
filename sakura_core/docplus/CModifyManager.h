@@ -16,10 +16,7 @@ class CDocLineMgr;
 //! Modified管理
 class CModifyManager final : public CDocListener{
 public:
-	CModifyManager(CEditDoc& cEditDoc)
-	:m_cEditDoc(cEditDoc)
-	{
-	}
+	CModifyManager(CEditDoc& cEditDoc);
 
 	void OnAfterSave(const SSaveInfo& sSaveInfo) override;
 

@@ -12,6 +12,13 @@
 #include "CSelectLang.h"
 #include "sakura_rc.h"
 
+CAutoReloadAgent::CAutoReloadAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
+: CDocListener(cEditDoc),
+m_cEditDoc(cEditDoc),
+m_cEditWnd(cEditWnd)
+{
+}
+
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //                        セーブ前後                           //
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //

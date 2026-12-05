@@ -16,6 +16,12 @@
 #include "util/file.h"
 #include "CSelectLang.h"
 
+CMruListener::CMruListener(CEditDoc& cEditDoc)
+: CDocListener(cEditDoc),
+m_cEditDoc(cEditDoc)
+{
+}
+
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //                        セーブ前後                           //
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //

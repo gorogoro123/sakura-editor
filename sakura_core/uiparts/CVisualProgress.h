@@ -10,13 +10,14 @@
 #include "doc/CDocListener.h"
 #include "util/design_template.h"
 
-class CWaitCursor;
+class CEditDoc;
 class CEditWnd;
+class CWaitCursor;
 
 class CVisualProgress final : public CDocListener, public CProgressListener{
 public:
 	//コンストラクタ・デストラクタ
-	CVisualProgress(CEditWnd& cEditWnd);
+	CVisualProgress(CEditDoc& cEditDoc, CEditWnd& cEditWnd);
 	~CVisualProgress();
 
 	//ロード前後

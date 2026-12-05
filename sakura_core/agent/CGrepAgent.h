@@ -10,6 +10,7 @@
 #include "doc/CDocListener.h"
 
 class CDlgCancel;
+class CEditDoc;
 class CEditWnd;
 class CEditView;
 class CSearchStringPattern;
@@ -38,7 +39,7 @@ struct SGrepOption{
 //	Mar. 28, 2004 genta DoGrepFileから不要な引数を削除
 class CGrepAgent : public CDocListener{
 public:
-	CGrepAgent(CEditWnd& cEditWnd);
+	CGrepAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd);
 
 	// イベント
 	ECallbackResult OnBeforeClose() override;

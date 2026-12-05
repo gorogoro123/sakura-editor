@@ -9,6 +9,7 @@
 
 #include "doc/CDocListener.h"
 
+class CEditDoc;
 class CEditWnd;
 
 class CMainStatusBar : public CDocListener{
@@ -16,7 +17,7 @@ public:
 	static std::wstring UnicodeToHex(ECodeType eCodeType, std::wstring_view wide, const CommonSetting_Statusbar& sStatusbar);
 
 	//作成・破棄
-	CMainStatusBar(CEditWnd* pOwner);
+	CMainStatusBar(CEditDoc& cEditDoc, CEditWnd* pOwner);
 	void CreateStatusBar(HINSTANCE hInst);		// ステータスバー作成
 	void DestroyStatusBar();		/* ステータスバー破棄 */
 	void SendStatusMessage2( const WCHAR* msg );	//	Jul. 9, 2005 genta メニューバー右端には出したくない長めのメッセージを出す

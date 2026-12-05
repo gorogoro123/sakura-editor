@@ -9,6 +9,12 @@
 #include "doc/logic/CDocLineMgr.h"
 #include "doc/logic/CDocLine.h"
 
+CModifyManager::CModifyManager(CEditDoc& cEditDoc)
+: CDocListener(cEditDoc),
+m_cEditDoc(cEditDoc)
+{
+}
+
 void CModifyManager::OnAfterSave([[maybe_unused]] const SSaveInfo& sSaveInfo)
 {
 	// 行変更状態をすべてリセット

@@ -10,15 +10,13 @@
 #include "util/design_template.h"
 #include "doc/CDocListener.h"
 
+class CEditDoc;
 class CEditWnd;
 
 class CAppMode final : public CDocListener{ //###仮
 public:
-	CAppMode(CEditWnd& cEditWnd)
-	:m_cEditWnd(cEditWnd)
-	{}
+	CAppMode(CEditDoc& cEditDoc, CEditWnd& cEditWnd);
 
-public:
 	//インターフェース
 	bool	IsViewMode() const				{ return m_bViewMode; }			//!< ビューモードを取得
 	void	SetViewMode(bool bViewMode)		{ m_bViewMode = bViewMode; }	//!< ビューモードを設定

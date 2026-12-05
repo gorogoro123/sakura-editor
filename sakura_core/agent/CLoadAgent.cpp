@@ -21,6 +21,13 @@
 #include "apiwrap/StdApi.h"
 #include "config/app_constants.h"
 
+CLoadAgent::CLoadAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
+: CDocListener(cEditDoc),
+m_cEditDoc(cEditDoc),
+m_cEditWnd(cEditWnd)
+{
+}
+
 ECallbackResult CLoadAgent::OnCheckLoad(SLoadInfo* pLoadInfo)
 {
 	// リロード要求の場合は、継続。
