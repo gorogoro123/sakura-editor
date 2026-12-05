@@ -57,8 +57,8 @@ public:
 	// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 
 	//変更
-	void SetLayoutLineRef(CLayoutInt nOffsetLine);
-	void ForwardLayoutLineRef(int nOffsetLine);
+	void SetLayoutLineRef(const CLayoutMgr& cLayoutMgr, CLayoutInt nOffsetLine);
+	void ForwardLayoutLineRef(const CLayoutMgr& cLayoutMgr, int nOffsetLine);
 
 	//取得
 	CLayoutInt		GetLayoutLineRef() const{ return m_nLineRef; }
@@ -77,5 +77,5 @@ private:
 	CLayoutInt		m_nLineRef; //絶対レイアウト単位。
 
 	//キャッシュ############
-	const CLayout*		m_pcLayoutRef;
+	const CLayout*		m_pcLayoutRef = nullptr;
 };

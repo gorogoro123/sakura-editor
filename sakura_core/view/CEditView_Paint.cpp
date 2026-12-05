@@ -358,6 +358,7 @@ CColor3Setting CEditView::GetColorIndex(
 	const CLayoutColorInfo* colorInfo;
 	const CLayout* pcLayoutLineFirst = pcLayout;
 	CLayoutYInt nLineNumFirst = nLineNum;
+	CLayoutMgr& cLayoutMgr = GetDocument()->m_cLayoutMgr;
 	{
 		// 2002/2/10 aroka CMemory変更
 		pInfo->m_pLineOfLogic = pcLayout->GetDocLineRef()->GetPtr();
@@ -399,7 +400,7 @@ CColor3Setting CEditView::GetColorIndex(
 		//};
 		//pInfo->pDispPos->SetLayoutLineRef(CLayoutInt(TmpVisitor::CalcLayoutIndex(pcLayout)));
 		// 2013.12.11 Moca カレント行の色替えで必要になりました
-		pInfo->m_pDispPos->SetLayoutLineRef(nLineNumFirst);
+		pInfo->m_pDispPos->SetLayoutLineRef(cLayoutMgr, nLineNumFirst);
 	}
 
 	//文字列参照
@@ -432,7 +433,7 @@ CColor3Setting CEditView::GetColorIndex(
 								);
 		if( pcLayoutNext && pcLayoutNext->GetLogicOffset() <= pInfo->m_nPosInLogic ){
 			nLineNumScan++;
-			pInfo->m_pDispPos->SetLayoutLineRef(nLineNumScan);
+			pInfo->m_pDispPos->SetLayoutLineRef(cLayoutMgr, nLineNumScan);
 			pcLayoutNext = pcLayoutNext->GetNextLayout();
 		}
 	}
@@ -731,7 +732,8 @@ void CEditView::OnPaint2( HDC _hdc, PAINTSTRUCT *pPs, BOOL bDrawFromComptibleBmp
 		GetTextArea().GetAreaLeft() - (Int)GetTextArea().GetViewLeftCol() * nCharDx,
 		GetTextArea().GetAreaTop() + (Int)( nLayoutLine - GetTextArea().GetViewTopLine() ) * nLineHeight
 	));
-	sPos.SetLayoutLineRef(nLayoutLine);
+	CLayoutMgr& cLayoutMgr = GetDocument()->m_cLayoutMgr;
+	sPos.SetLayoutLineRef(cLayoutMgr, nLayoutLine);
 
 	// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 	//                      全部の行を描画                         //
@@ -762,7 +764,7 @@ void CEditView::OnPaint2( HDC _hdc, PAINTSTRUCT *pPs, BOOL bDrawFromComptibleBmp
 			);
 			//行を進める
 			sPos.ForwardDrawLine(1);		//描画Y座標＋＋
-			sPos.ForwardLayoutLineRef(1);	//レイアウト行＋＋
+			sPos.ForwardLayoutLineRef(cLayoutMgr, 1);	//レイアウト行＋＋
 		}
 	}else{
 		auto caretY = GetCaret().GetCaretLayoutPos().GetY2();
@@ -914,10 +916,11 @@ bool CEditView::DrawLogicLine(
 		pInfo->m_nPosInLogic = pcLayout?pcLayout->GetLogicOffset():CLogicInt(0);
 	}
 
+	CLayoutMgr& cLayoutMgr = GetDocument()->m_cLayoutMgr;
 	for (;;) {
 		//対象行が描画範囲外だったら終了
 		if( GetTextArea().GetBottomLine() < pInfo->m_pDispPos->GetLayoutLineRef() ){
-			pInfo->m_pDispPos->SetLayoutLineRef(nLineTo + CLayoutInt(1));
+			pInfo->m_pDispPos->SetLayoutLineRef(cLayoutMgr, nLineTo + CLayoutInt(1));
 			break;
 		}
 		if( nLineTo < pInfo->m_pDispPos->GetLayoutLineRef() ){
@@ -930,7 +933,7 @@ bool CEditView::DrawLogicLine(
 		//行を進める
 		CLogicInt nOldLogicLineNo = CLayout::GetLogicLineNo_Safe(pInfo->m_pDispPos->GetLayoutRef());
 		pInfo->m_pDispPos->ForwardDrawLine(1);		//描画Y座標＋＋
-		pInfo->m_pDispPos->ForwardLayoutLineRef(1);	//レイアウト行＋＋
+		pInfo->m_pDispPos->ForwardLayoutLineRef(cLayoutMgr, 1);	//レイアウト行＋＋
 
 		// ロジック行を描画し終わったら抜ける
 		if(CLayout::GetLogicLineNo_Safe(pInfo->m_pDispPos->GetLayoutRef()) != nOldLogicLineNo){

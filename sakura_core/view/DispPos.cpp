@@ -17,19 +17,17 @@ DispPos::DispPos(int nDx,int nDy)
 	m_ptDrawLayout.x=CLayoutInt(0);
 	m_ptDrawLayout.y=CLayoutInt(0);
 	m_nLineRef=CLayoutInt(0);
-	//キャッシュ
-	m_pcLayoutRef = GetDocument()->m_cLayoutMgr.GetTopLayout();
 }
 
-void DispPos::SetLayoutLineRef(CLayoutInt nOffsetLine)
+void DispPos::SetLayoutLineRef(const CLayoutMgr& cLayoutMgr, CLayoutInt nOffsetLine)
 {
 	m_nLineRef = nOffsetLine;
 	//キャッシュ更新
-	m_pcLayoutRef = GetDocument()->m_cLayoutMgr.SearchLineByLayoutY( m_nLineRef );
+	m_pcLayoutRef = cLayoutMgr.SearchLineByLayoutY( m_nLineRef );
 }
 
 //$$$高速化
-void DispPos::ForwardLayoutLineRef(int nOffsetLine)
+void DispPos::ForwardLayoutLineRef(const CLayoutMgr& cLayoutMgr, int nOffsetLine)
 {
 	m_nLineRef += CLayoutInt(nOffsetLine);
 	//キャッシュ更新
@@ -45,6 +43,6 @@ void DispPos::ForwardLayoutLineRef(int nOffsetLine)
 		}
 	}
 	else{
-		m_pcLayoutRef = GetDocument()->m_cLayoutMgr.SearchLineByLayoutY( m_nLineRef );
+		m_pcLayoutRef = cLayoutMgr.SearchLineByLayoutY( m_nLineRef );
 	}
 }
