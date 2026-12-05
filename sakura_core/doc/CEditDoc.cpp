@@ -970,7 +970,7 @@ void CEditDoc::RunAutoMacro( int idx, LPCWSTR pszSaveFilePath )
 {
 	// 開ファイル／タイプ変更時はアウトラインを再解析する
 	if( pszSaveFilePath == nullptr ){
-		GetEditWnd().m_cDlgFuncList.Refresh();
+		GetEditWnd().m_cDlgFuncList.Refresh(&GetEditWnd().GetActiveView());
 	}
 
 	static bool bRunning = false;

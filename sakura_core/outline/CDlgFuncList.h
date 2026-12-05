@@ -28,6 +28,7 @@
 class CFuncInfo;
 class CFuncInfoArr; // 2002/2/10 aroka
 class CDataProfile;
+class CEditView;
 
 //! アウトライン動作指定
 #define OUTLINE_LAYOUT_FOREGROUND (0)   //!< 前面用の動作
@@ -76,7 +77,7 @@ public:
 	*/
 	bool CheckListType( int nOutLineType ) const { return nOutLineType == m_nOutlineType; }
 	void Redraw( int nOutLineType, int nListType, CFuncInfoArr*, CLayoutInt nCurLine, CLayoutInt nCurCol );
-	void Refresh( );
+	void Refresh( CEditView* pcEditView );
 	bool ChangeLayout( int nId );
 	void OnOutlineNotify( WPARAM wParam, LPARAM lParam );
 	void SyncColor( );
