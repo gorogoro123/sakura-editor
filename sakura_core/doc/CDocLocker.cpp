@@ -14,7 +14,8 @@
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 
 CDocLocker::CDocLocker(CEditDoc& cEditDoc)
-:m_cEditDoc(cEditDoc)
+: CDocListener(cEditDoc),
+m_cEditDoc(cEditDoc)
 {
 }
 

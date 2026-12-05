@@ -138,16 +138,12 @@ ECallbackResult CDocSubject::NotifyBeforeClose()
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //(多)
 
-CDocListener::CDocListener(CDocSubject* pcDoc)
+CDocListener::CDocListener(CDocSubject& cdoc)
 {
-	if(pcDoc==nullptr) pcDoc = GetDocument();
-	assert( pcDoc );
-	Listen(pcDoc);
+	Listen(&cdoc);
 }
 
-CDocListener::~CDocListener()
-{
-}
+CDocListener::~CDocListener() = default;
 
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //                     CProgressSubject                        //

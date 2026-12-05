@@ -176,8 +176,9 @@ public:
 	}
 };
 
-CGrepAgent::CGrepAgent(CEditWnd& cEditWnd)
-: m_cEditWnd(cEditWnd)
+CGrepAgent::CGrepAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
+:  CDocListener(cEditDoc), 
+m_cEditWnd(cEditWnd)
 {
 }
 

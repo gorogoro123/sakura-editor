@@ -16,6 +16,13 @@
 #include "_main/CAppMode.h"
 #include "env/CShareData.h"
 
+CSaveAgent::CSaveAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
+: CDocListener(cEditDoc),
+m_cEditDoc(cEditDoc),
+m_cEditWnd(cEditWnd)
+{
+}
+
 ECallbackResult CSaveAgent::OnCheckSave(SSaveInfo* pSaveInfo)
 {
 	//	Jun.  5, 2004 genta

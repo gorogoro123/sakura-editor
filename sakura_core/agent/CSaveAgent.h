@@ -9,15 +9,12 @@
 
 #include "doc/CDocListener.h"
 
+class CEditDoc;
 class CEditWnd;
 
 class CSaveAgent : public CDocListener{
 public:
-	CSaveAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
-	:m_cEditDoc(cEditDoc),
-	m_cEditWnd(cEditWnd)
-	{
-	}
+	CSaveAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd);
 	ECallbackResult OnCheckSave(SSaveInfo* pSaveInfo) override;
 	void OnBeforeSave(const SSaveInfo& sSaveInfo) override;
 	void OnSave(const SSaveInfo& sSaveInfo) override;

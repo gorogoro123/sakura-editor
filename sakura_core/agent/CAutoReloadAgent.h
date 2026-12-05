@@ -22,10 +22,7 @@ enum class WatchUpdate : int {
 
 class CAutoReloadAgent : public CDocListener{
 public:
-	CAutoReloadAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
-	: m_cEditDoc(cEditDoc),
-	m_cEditWnd(cEditWnd)
-	{}
+	CAutoReloadAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd);
 	void OnBeforeSave(const SSaveInfo& sSaveInfo) override;
 	void OnAfterSave(const SSaveInfo& sSaveInfo) override;
 	void OnAfterLoad(const SLoadInfo& sLoadInfo) override;

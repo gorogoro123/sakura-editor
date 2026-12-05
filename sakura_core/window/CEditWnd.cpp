@@ -196,9 +196,10 @@ LRESULT CALLBACK CEditWndProc(
 }
 
 CEditWnd::CEditWnd(CEditDoc& cEditDoc)
-: m_cEditDoc(cEditDoc),
+: CDocListener(cEditDoc),
+ m_cEditDoc(cEditDoc),
  m_cToolbar(this),
- m_cStatusBar(this)
+ m_cStatusBar(cEditDoc, this)
 {
 	m_pShareData = &GetDllShareData();
 

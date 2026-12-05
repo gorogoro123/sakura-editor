@@ -10,16 +10,13 @@
 #include "doc/CDocListener.h"
 #include "util/design_template.h"
 
+class CEditDoc;
 class CEditWnd;
 
 class CCodeChecker final : public CDocListener{
 public:
-	CCodeChecker(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
-	:m_cEditDoc(cEditDoc),
-	m_cEditWnd(cEditWnd)
-	{}
+	CCodeChecker(CEditDoc& cEditDoc, CEditWnd& cEditWnd);
 
-public:
 	//セーブ時チェック
 	ECallbackResult OnCheckSave(SSaveInfo* pSaveInfo) override;
 	void OnFinalSave(ESaveResult eSaveResult) override;

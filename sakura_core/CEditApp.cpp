@@ -46,15 +46,15 @@ void CEditApp::Create(HINSTANCE hInst, int nGroupId)
 	m_pcEditWnd = std::make_unique<CEditWnd>(*m_pcEditDoc);
 
 	//編集モード
-	m_pcAppMode = std::make_unique<CAppMode>(*m_pcEditWnd);
+	m_pcAppMode = std::make_unique<CAppMode>(*m_pcEditDoc, *m_pcEditWnd);
 
 	//GREPモード管理
-	m_pcGrepAgent = std::make_unique<CGrepAgent>(*m_pcEditWnd);
+	m_pcGrepAgent = std::make_unique<CGrepAgent>(*m_pcEditDoc, *m_pcEditWnd);
 
 	//IO管理
 	m_pcLoadAgent = std::make_unique<CLoadAgent>(*m_pcEditDoc, *m_pcEditWnd);
 	m_pcSaveAgent = std::make_unique<CSaveAgent>(*m_pcEditDoc, *m_pcEditWnd);
-	m_pcVisualProgress = std::make_unique<CVisualProgress>(*m_pcEditWnd);
+	m_pcVisualProgress = std::make_unique<CVisualProgress>(*m_pcEditDoc, *m_pcEditWnd);
 
 	//ドキュメントの作成
 	m_pcEditDoc->Create(*m_pcEditWnd);

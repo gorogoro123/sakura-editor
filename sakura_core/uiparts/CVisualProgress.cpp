@@ -6,6 +6,7 @@
 */
 #include "CVisualProgress.h"
 #include "CWaitCursor.h"
+#include "doc/CEditDoc.h"
 #include "window/CEditWnd.h"
 #include "apiwrap/CommonControl.h"
 
@@ -13,8 +14,9 @@
 //               コンストラクタ・デストラクタ                  //
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 
-CVisualProgress::CVisualProgress(CEditWnd& cEditWnd)
-:m_cEditWnd(cEditWnd)
+CVisualProgress::CVisualProgress(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
+: CDocListener(cEditDoc),
+m_cEditWnd(cEditWnd)
 {
 }
 

@@ -14,11 +14,7 @@ class CEditWnd;
 
 class CBackupAgent : public CDocListener{
 public:
-	CBackupAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
-	:m_cEditDoc(cEditDoc),
-	m_cEditWnd(cEditWnd)
-	{
-	}
+	CBackupAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd);
 	ECallbackResult OnPreBeforeSave(SSaveInfo* pSaveInfo) override;
 
 protected:

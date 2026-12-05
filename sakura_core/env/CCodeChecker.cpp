@@ -17,6 +17,13 @@
 #include "CSelectLang.h"
 #include "config/app_constants.h"
 
+CCodeChecker::CCodeChecker(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
+: CDocListener(cEditDoc),
+m_cEditDoc(cEditDoc),
+m_cEditWnd(cEditWnd)
+{
+}
+
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //                     セーブ時チェック                        //
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //

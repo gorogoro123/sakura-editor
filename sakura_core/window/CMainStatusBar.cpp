@@ -5,6 +5,7 @@
 	SPDX-License-Identifier: Zlib
 */
 #include "CMainStatusBar.h"
+#include "doc/CEditDoc.h"
 #include "window/CEditWnd.h"
 #include "apiwrap/CommonControl.h"
 #include "charset/CCodeFactory.h"
@@ -35,8 +36,9 @@
 	return buffer;
 }
 
-CMainStatusBar::CMainStatusBar(CEditWnd* pOwner)
-: m_pOwner(pOwner)
+CMainStatusBar::CMainStatusBar(CEditDoc &cEditDoc, CEditWnd* pOwner)
+: CDocListener(cEditDoc),
+m_pOwner(pOwner)
 {
 }
 

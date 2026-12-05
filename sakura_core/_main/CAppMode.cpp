@@ -5,8 +5,15 @@
 	SPDX-License-Identifier: Zlib
 */
 #include "CAppMode.h"
+#include "doc/CEditDoc.h"
 #include "window/CEditWnd.h"
 #include "env/CSakuraEnvironment.h"
+
+CAppMode::CAppMode(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
+: CDocListener(cEditDoc),
+m_cEditWnd(cEditWnd)
+{
+}
 
 void CAppMode::OnAfterSave([[maybe_unused]] const SSaveInfo& sSaveInfo)
 {

@@ -13,6 +13,13 @@
 #include "CSelectLang.h"
 #include "env/CFileNameManager.h"
 
+CBackupAgent::CBackupAgent(CEditDoc& cEditDoc, CEditWnd& cEditWnd)
+: CDocListener(cEditDoc),
+m_cEditDoc(cEditDoc),
+m_cEditWnd(cEditWnd)
+{
+}
+
 /*! セーブ前おまけ処理
 	@param pSaveInfo [in] 保存ファイル情報
 

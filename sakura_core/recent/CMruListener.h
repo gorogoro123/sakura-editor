@@ -11,9 +11,7 @@
 
 class CMruListener : public CDocListener{
 public:
-	CMruListener(CEditDoc& cEditDoc)
-	:m_cEditDoc(cEditDoc)
-	{}
+	CMruListener(CEditDoc& cEditDoc);
 
 	//ロード前後
 //	ECallbackResult OnCheckLoad(SLoadInfo* pLoadInfo) override;
