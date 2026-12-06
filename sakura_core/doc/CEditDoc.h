@@ -37,7 +37,6 @@
 #include "func/CFuncLookup.h"
 #include "basis/CEol.h"
 #include "macro/CCookieManager.h"
-#include "util/design_template.h"
 
 class CSMacroMgr; // 2002/2/10 aroka
 class CEditWnd; // Sep. 10, 2002 genta
@@ -57,7 +56,6 @@ class CCodeChecker;
 */
 class CEditDoc
 : public CDocSubject
-, public TInstanceHolder<CEditDoc>
 {
 public:
 	//コンストラクタ・デストラクタ
@@ -164,5 +162,3 @@ private:
 	std::unique_ptr<CColorStrategyPool> m_pColorStrategyPool;
 	std::unique_ptr<CFigureManager> m_pCFigureManager;
 };
-
-CEditDoc* GetDocument() noexcept;
