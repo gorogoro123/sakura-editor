@@ -133,14 +133,6 @@ static const EFunctionCode EIsModificationForbidden[] = {
 	F_HOKAN,
 };
 
-/*!
- * ドキュメントのアドレスを取得する
- */
-CEditDoc* GetDocument() noexcept
-{
-	return CEditDoc::getInstance();
-}
-
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //                        生成と破棄                           //
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
