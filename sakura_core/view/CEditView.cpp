@@ -2765,6 +2765,11 @@ void CEditView::SetUndoBuffer([[maybe_unused]] bool bPaintLineNumber)
 	}
 }
 
+CEditWnd* CEditView::GetEditWnd()
+{
+	return &m_cEditWnd;
+}
+
 const CEditDoc* CEditView::GetDocument() const
 {
 	return m_pcEditDoc;

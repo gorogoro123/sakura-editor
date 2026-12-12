@@ -77,7 +77,7 @@ public:
 	bool Exec( CEditView* pcEditView, int flags ) const; //2007.09.30 kobake const追加
 	void Save( CTextOutputStream& out ) const; //2007.09.30 kobake const追加
 	
-	void AddLParam( const LPARAM* lParam, const CEditView* pcEditView  );	//@@@ 2002.2.2 YAZAKI pcEditViewも渡す
+	void AddLParam( const LPARAM* lParam, CEditView* pcEditView  );	//@@@ 2002.2.2 YAZAKI pcEditViewも渡す
 	void AddStringParam( const WCHAR* szParam, int nLength = -1 );
 	void AddIntParam( const LPARAM nParam );
 

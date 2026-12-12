@@ -600,6 +600,7 @@ public:
 	//                       メンバ変数群                          //
 	// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 public:
+	CEditWnd* GetEditWnd();
 	//参照
 	CEditDoc*		m_pcEditDoc;	//!< ドキュメント
     CEditWnd&		m_cEditWnd;
