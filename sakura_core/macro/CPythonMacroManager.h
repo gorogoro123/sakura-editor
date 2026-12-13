@@ -19,7 +19,7 @@ public:
 	CPythonMacroManager();
 	~CPythonMacroManager() = default;
 
-	bool ExecKeyMacro(CEditView *EditView, int flags) const override;
+	bool ExecKeyMacro(CEditView *pcEditView, int flags) const override;
 	BOOL LoadKeyMacro(const WCHAR* pszPath) override;
 	BOOL LoadKeyMacroStr(const WCHAR* pszCode) override;
 
