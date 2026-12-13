@@ -12,14 +12,12 @@
 #include <io.h>
 #include <shlwapi.h>
 #include "CPythonMacroManager.h"
-
 #include "macro/CSMacroMgr.h"
 #include "macro/CMacroFactory.h"
 #include "_os/OleTypes.h"
 #include "CMacro.h"
 #include "util/tchar_convert.h"
 #include "util/module.h"
-#include "window/CEditWnd.h"
 #include "view/CEditView.h"
 
 namespace {
@@ -138,6 +136,16 @@ EXTERN void (*Py_DecRef)(PyObject*);
 EXTERN void* (*PyCapsule_GetPointer)(PyObject* capsule, const char* name);
 using PyCapsule_Destructor = void (*)(PyObject*);
 EXTERN PyObject* (*PyCapsule_New)(void* pointer, const char* name, PyCapsule_Destructor destructor);
+
+struct CommandCapsule {
+	const PyMethodDef* desc;
+	CEditView* editView;
+};
+
+auto freeCommandCapsule = [](PyObject* capsule) {
+	auto* raw = static_cast<CommandCapsule*>(PyCapsule_GetPointer(capsule, nullptr));
+	std::unique_ptr<CommandCapsule> owner(raw);
+};
 
 // Raw Memory Interface
 EXTERN void (*PyMem_Free)(void* p);
@@ -756,7 +764,11 @@ std::vector<PyMethodDef> g_functionDescs;
 
 PyObject* handleCommand(PyObject* self, PyObject* args)
 {
-	const PyMethodDef* pDesc = (const PyMethodDef*) PyCapsule_GetPointer(self, nullptr);
+	auto* ctx = static_cast<CommandCapsule*>(PyCapsule_GetPointer(self, nullptr));
+	if (!ctx || !ctx->desc || !ctx->editView) {
+		return nullptr;
+	}
+	const PyMethodDef* pDesc = ctx->desc;
 	ptrdiff_t idx = pDesc - &g_commandDescs[0];
 	assert(idx >= 0);
 	assert((size_t)idx < g_commandNames.size());
@@ -805,7 +817,7 @@ PyObject* handleCommand(PyObject* self, PyObject* args)
 	}
 
 	bool ret = CMacro::HandleCommand(
-		&GetEditWnd().GetActiveView(),
+		ctx->editView,
 		(EFunctionCode)info->m_nFuncID, arguments, argLengths, (int)nArgs);
 	if (!ret) {
 		DEBUG_TRACE(L"CMacro::HandleCommand failed, EFunctionCode: %d\n", info->m_nFuncID);
@@ -817,7 +829,11 @@ PyObject* handleCommand(PyObject* self, PyObject* args)
 
 PyObject* handleFunction(PyObject* self, PyObject* args)
 {
-	const PyMethodDef* pDesc = (const PyMethodDef*) PyCapsule_GetPointer(self, nullptr);
+	auto* ctx = static_cast<CommandCapsule*>(PyCapsule_GetPointer(self, nullptr));
+	if (!ctx || !ctx->desc || !ctx->editView) {
+		return nullptr;
+	}
+	const PyMethodDef* pDesc = ctx->desc;
 	ptrdiff_t idx = pDesc - &g_functionDescs[0];
 	assert(idx >= 0);
 	assert((size_t)idx < g_functionNames.size());
@@ -866,7 +882,7 @@ PyObject* handleFunction(PyObject* self, PyObject* args)
 		VARIANT vtResult;
 		::VariantInit(&vtResult);
 		bool ret = CMacro::HandleFunction(
-			&GetEditWnd().GetActiveView(),
+			ctx->editView,
 			(EFunctionCode)info->m_nFuncID, vtArgs, (int)nArgs, vtResult);
 		if (!ret) {
 			DEBUG_TRACE(L"CMacro::HandleFunction failed, EFunctionCode: %d\n", info->m_nFuncID);
@@ -963,7 +979,7 @@ struct PyObjectPtr final {
 	PyObject* op;
 };
 
-bool CPythonMacroManager::ExecKeyMacro(CEditView *EditView, int flags [[maybe_unused]] ) const
+bool CPythonMacroManager::ExecKeyMacro(CEditView *pcEditView, int flags [[maybe_unused]] ) const
 {
 	static HMODULE s_hModule;
 	if (!s_hModule) {
@@ -1038,25 +1054,45 @@ bool CPythonMacroManager::ExecKeyMacro(CEditView *EditView, int flags [[maybe_un
 		}
 
 		for (auto& desc : g_commandDescs) {
-			auto cap = PyCapsule_New(&desc, nullptr, nullptr);
-			auto fn = PyCFunction_New(&desc, cap);
-			if (0 < PyModule_AddObject(module, desc.ml_name, fn)) {
-				Py_XDECREF(fn);
-				Py_XDECREF(cap);
+			auto ctx = std::make_unique<CommandCapsule>(CommandCapsule{ &desc, pcEditView });
+			auto cap = PyCapsule_New(ctx.get(), nullptr, freeCommandCapsule);
+			if (!cap) {
+				continue;
 			}
+			ctx.release();
+
+			auto fn = PyCFunction_New(&desc, cap);
+			if (!fn) {
+				Py_XDECREF(cap);
+				continue;
+			}
+			if (PyModule_AddObject(module, desc.ml_name, fn) < 0) {
+				Py_XDECREF(fn);
+			}
+			Py_XDECREF(cap);
 		}
 		for (auto& desc : g_functionDescs) {
-			auto cap = PyCapsule_New(&desc, nullptr, nullptr);
-			auto fn = PyCFunction_New(&desc, cap);
-			if (0 < PyModule_AddObject(module, desc.ml_name, fn)) {
-				Py_XDECREF(fn);
-				Py_XDECREF(cap);
+			auto ctx = std::make_unique<CommandCapsule>(CommandCapsule{ &desc, pcEditView });
+			auto cap = PyCapsule_New(ctx.get(), nullptr, freeCommandCapsule);
+			if (!cap) {
+				continue;
 			}
+			ctx.release();
+
+			auto fn = PyCFunction_New(&desc, cap);
+			if (!fn) {
+				Py_XDECREF(cap);
+				continue;
+			}
+			if (PyModule_AddObject(module, desc.ml_name, fn) < 0) {
+				Py_XDECREF(fn);
+			}
+			Py_XDECREF(cap);
 		}
 
 		PyObjectPtr pCode = Py_CompileString(m_strMacro.c_str(), m_strPath.c_str(), Py_file_input);
 		if (!pCode) {
-			ShowError(EditView, m_wstrPath.c_str());
+			ShowError(pcEditView, m_wstrPath.c_str());
 			break;
 		}
 
@@ -1077,7 +1113,7 @@ bool CPythonMacroManager::ExecKeyMacro(CEditView *EditView, int flags [[maybe_un
 
 		PyObjectPtr pObj = PyEval_EvalCode(pCode, pGlobals, pLocals);
 		if (!pObj) {
-			ShowError(EditView, m_wstrPath.c_str());
+			ShowError(pcEditView, m_wstrPath.c_str());
 			break;
 		}
 		bSuccess = true;
