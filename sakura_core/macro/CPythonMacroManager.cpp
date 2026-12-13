@@ -967,16 +967,31 @@ bool CPythonMacroManager::ExecKeyMacro(CEditView *EditView, int flags [[maybe_un
 {
 	static HMODULE s_hModule;
 	if (!s_hModule) {
-		const wchar_t* dllname = L"python3.dll";
-		std::wstring path = dllname;
+		std::wstring dllPath = L"python3.dll";
 		auto dir = GetDllShareData().m_Common.m_sMacro.m_szPythonDirectory.c_str();
 		if (::PathIsDirectoryW(dir)) {
-			std::wstring path2 = std::format(L"{}/{}", dir, dllname);
-			if (IsFileExists(path2.c_str())) {
-				path = path2;
+			std::wstring pattern = std::format(L"{}\\python3*.dll", dir);
+			WIN32_FIND_DATAW fd{};
+			HANDLE hFind = ::FindFirstFileW(pattern.c_str(), &fd);
+			if (hFind != INVALID_HANDLE_VALUE) {
+				do {
+					std::wstring fname = fd.cFileName;
+					if (_wcsicmp(fname.c_str(), L"python3.dll") != 0 &&
+						_wcsicmp(fname.c_str(), L"python3t.dll") != 0 &&
+						fname.find(L"_d.dll") == std::wstring::npos) {
+						dllPath = std::format(L"{}\\{}", dir, fname);
+						break;
+					}
+				} while (::FindNextFileW(hFind, &fd));
+				::FindClose(hFind);
 			}
 		}
-		s_hModule = LoadLibraryExedir(dllname);
+		if (dllPath.find(L'\\') != std::wstring::npos || dllPath.find(L'/') != std::wstring::npos) {
+			s_hModule = ::LoadLibraryExW(dllPath.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+		} else {
+			s_hModule = LoadLibraryExedir(dllPath.c_str());
+		}
+
 		if (!s_hModule) {
 			WCHAR* pMsg;
 			::FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER |
@@ -991,7 +1006,7 @@ bool CPythonMacroManager::ExecKeyMacro(CEditView *EditView, int flags [[maybe_un
 			);
 			CNativeW str(pMsg);
 			::LocalFree((HLOCAL)pMsg);
-			str.Replace(L"%1", dllname);
+			str.Replace(L"%1", dllPath.c_str());
 			ErrorMessage(nullptr, L"%s", str.GetStringPtr());
 			return false;
 		}
