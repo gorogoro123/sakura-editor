@@ -122,7 +122,7 @@ bool CFigure_Eol::DrawImp(SColorStrategyInfo* pInfo)
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 
 // 折り返し描画
-void _DispWrap(CGraphics& gr, DispPos* pDispPos, const CEditView* pcView, CLayoutYInt nLineNum )
+void _DispWrap(CGraphics& gr, DispPos* pDispPos, CEditView* pcView, CLayoutYInt nLineNum )
 {
 	CTypeSupport cWrapType(pcView,COLORIDX_WRAP);
 	const wchar_t* szText;
@@ -144,7 +144,6 @@ void _DispWrap(CGraphics& gr, DispPos* pDispPos, const CEditView* pcView, CLayou
 		EColorIndexType eBgcolorOverwrite = COLORIDX_WRAP;
 		bool bTrans = pcView->IsBkBitmap();
 		if( cWrapType.IsDisp() ){
-			CEditView& cActiveView = GetEditWnd().GetActiveView();
 			if( cBgLineType.IsDisp() && pcView->GetCaret().GetCaretLayoutPos().GetY2() == nLineNum ){
 				if( bBgcolor ){
 					eBgcolorOverwrite = COLORIDX_CARETLINEBG;
@@ -155,7 +154,7 @@ void _DispWrap(CGraphics& gr, DispPos* pDispPos, const CEditView* pcView, CLayou
 					eBgcolorOverwrite = COLORIDX_EVENLINEBG;
 					bTrans = bTrans && cEvenBgLineType.GetBackColor() == cTextType.GetBackColor();
 				}
-			}else if( pcView->m_bMiniMap && cActiveView.GetTextArea().GetViewTopLine() <= nLineNum && nLineNum < cActiveView.GetTextArea().GetBottomLine() ){
+			}else if( pcView->m_bMiniMap && pcView->GetTextArea().GetViewTopLine() <= nLineNum && nLineNum < pcView->GetTextArea().GetBottomLine() ){
 				eBgcolorOverwrite = COLORIDX_PAGEVIEW;
 				bTrans = bTrans && cPageViewBgLineType.GetBackColor() == cTextType.GetBackColor();
 			}
