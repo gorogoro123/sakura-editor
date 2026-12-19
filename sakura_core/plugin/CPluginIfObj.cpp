@@ -140,7 +140,7 @@ bool CPluginIfObj::HandleCommand(CEditView* View, EFunctionCode ID, LPCWSTR* Arg
 	case F_PL_ADDCOMMAND:			//コマンドを追加する
 		{
 			int id = m_cPlugin.AddCommand( Arguments[0], Arguments[1], Arguments[2], true );
-			GetEditWnd().RegisterPluginCommand( id );
+			View->GetEditWnd()->RegisterPluginCommand( id );
 		}
 		break;
 
