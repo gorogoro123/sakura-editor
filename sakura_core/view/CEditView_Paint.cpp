@@ -23,7 +23,7 @@
 #include <intrin.h>
 #endif
 
-void _DispWrap(CGraphics& gr, DispPos* pDispPos, const CEditView* pcView, CLayoutYInt nLineNum);
+void _DispWrap(CGraphics& gr, DispPos* pDispPos, CEditView* pcView, CLayoutYInt nLineNum);
 
 /*
 	PAINT_LINENUMBER = (1<<0), //!< 行番号
