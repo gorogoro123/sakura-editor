@@ -144,7 +144,7 @@ void CMruListener::OnAfterLoad([[maybe_unused]] const SLoadInfo& sLoadInfo)
 		m_cEditDoc.m_cLayoutMgr.LogicToLayout(eiOld.m_ptCursor, &ptCaretPos);
 
 		//ビュー取得
-		CEditView& cView = GetEditWnd().GetActiveView();
+		CEditView& cView = m_cEditDoc.GetEditWnd().GetActiveView();
 
 		if( ptCaretPos.GetY2() >= m_cEditDoc.m_cLayoutMgr.GetLineCount() ){
 			//ファイルの最後に移動
