@@ -1203,3 +1203,8 @@ CLayoutInt CCaret::MoveCursorProperly(
 	}
 	return MoveCursor( ptNewXY, bScroll, nCaretMarginRate );
 }
+
+CEditWnd& CCaret::GetEditWnd()
+{
+	return *m_pEditView->GetEditWnd();
+}
