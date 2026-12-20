@@ -45,7 +45,7 @@ void CMacroBeforeAfter::ExecKeyMacroAfter( class CEditView* pcEditView, [[maybe_
 			pcEditView->SetUndoBuffer();
 		}
 	}
-	GetEditWnd().SetDrawSwitchOfAllViews(m_bDrawSwitchOld);
+	pcEditView->GetEditWnd()->SetDrawSwitchOfAllViews(m_bDrawSwitchOld);
 }
 
 // CMacroManagerBase
