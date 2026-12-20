@@ -161,23 +161,6 @@ void CEditWnd::ShowCodeBox()
 	}
 }
 
-/*!
- * 編集ウインドウの参照を取得します。
- *
- * 編集ウインドウの生存期間ははエディタプロセスと同じなので、
- * ほとんどの場合、このグローバル関数を使ってアクセスできます。
- *
- * @throws CEditWndが生成されていない
- */
-CEditWnd& GetEditWnd()
-{
-	auto pcEditWnd = CEditWnd::getInstance();
-	if (!pcEditWnd) {
-		throw std::domain_error("CEditWnd is not initialized");
-	}
-	return *pcEditWnd;
-}
-
 //	/* メッセージループ */
 //	DWORD MessageLoop_Thread( DWORD pCEditWndObject );
 
