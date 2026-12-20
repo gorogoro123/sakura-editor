@@ -93,13 +93,15 @@ void CDocType::SetDocumentIcon()
 	if( CEditApp::getInstance()->GetGrepAgent()->GrepMode() )	// Grepモードの時はアイコンを変更しない
 		return;
 	
+	CEditWnd& cEditWnd = m_pcDocRef->GetEditWnd();
+
 	HICON hIconBig = nullptr;
 	HICON hIconSmall = nullptr;
 	if( this->GetDocumentAttribute().m_bUseDocumentIcon )
-		GetEditWnd().GetRelatedIcon( m_pcDocRef->m_cDocFile.GetFilePath(), &hIconBig, &hIconSmall );
+		cEditWnd.GetRelatedIcon( m_pcDocRef->m_cDocFile.GetFilePath(), &hIconBig, &hIconSmall );
 	else
-		GetEditWnd().GetDefaultIcon( &hIconBig, &hIconSmall );
+		cEditWnd.GetDefaultIcon( &hIconBig, &hIconSmall );
 
-	GetEditWnd().SetWindowIcon( hIconBig, ICON_BIG );
-	GetEditWnd().SetWindowIcon( hIconSmall, ICON_SMALL );
+	cEditWnd.SetWindowIcon( hIconBig, ICON_BIG );
+	cEditWnd.SetWindowIcon( hIconSmall, ICON_SMALL );
 }
