@@ -13,12 +13,12 @@
 #pragma once
 
 #include "dlg/CDialog.h"
-#include "_main/CCommandLine.h"
 #include <filesystem>
 #include <string>
 #include <string_view>
 
 struct SProfileSettings;
+class CCommandLine;
 
 class CDlgProfileMgr final : public CDialog
 {

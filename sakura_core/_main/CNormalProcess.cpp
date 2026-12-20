@@ -40,6 +40,12 @@
 #include "env/CShareData.h"
 #include "config/system_constants.h"
 
+CNormalProcess::CNormalProcess( HINSTANCE hInstance, LPCWSTR lpCmdLine, CCommandLine& cCommandLine )
+: CProcess(hInstance, lpCmdLine),
+m_cCommandLine(cCommandLine)
+{
+}
+
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
 //                     プロセスハンドラ                        //
 // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
@@ -84,7 +90,7 @@ bool CNormalProcess::InitializeProcess()
 	
 	/* コマンドラインで受け取ったファイルが開かれている場合は */
 	/* その編集ウィンドウをアクティブにする */
-	CCommandLine::getInstance()->GetEditInfo(&fi); // 2002/2/8 aroka ここに移動
+	m_cCommandLine.GetEditInfo(&fi); // 2002/2/8 aroka ここに移動
 	if( fi.m_szPath[0] != L'\0' ){
 		//	Oct. 27, 2000 genta
 		//	MRUからカーソル位置を復元する操作はCEditDoc::FileLoadで
@@ -134,7 +140,7 @@ bool CNormalProcess::InitializeProcess()
 
 	// エディタアプリケーションを作成。2007.10.23 kobake
 	// グループIDを取得
-	int nGroupId = CCommandLine::getInstance()->GetGroupId();
+	int nGroupId = m_cCommandLine.GetGroupId();
 	if( GetDllShareData().m_Common.m_sTabBar.m_bNewWindow && nGroupId == -1 ){
 		nGroupId = CAppNodeManager::getInstance()->GetFreeGroupId();
 	}
@@ -150,9 +156,9 @@ bool CNormalProcess::InitializeProcess()
 	}
 
 	/* コマンドラインの解析 */	 // 2002/2/8 aroka ここに移動
-	bDebugMode = CCommandLine::getInstance()->IsDebugMode();
-	bGrepMode  = CCommandLine::getInstance()->IsGrepMode();
-	bGrepDlg   = CCommandLine::getInstance()->IsGrepDlg();
+	bDebugMode = m_cCommandLine.IsDebugMode();
+	bGrepMode  = m_cCommandLine.IsGrepMode();
+	bGrepDlg   = m_cCommandLine.IsGrepDlg();
 
 	MY_TRACETIME( cRunningTimer, L"CheckFile" );
 
@@ -187,7 +193,7 @@ bool CNormalProcess::InitializeProcess()
 			::SendMessageW( hEditWnd, WM_SIZE, ::IsZoomed( hEditWnd )? SIZE_MAXIMIZED: SIZE_RESTORED, MAKELONG( rc.right - rc.left, rc.bottom - rc.top ) );
 		}
 		GrepInfo gi;
-		CCommandLine::getInstance()->GetGrepInfo(&gi); // 2002/2/8 aroka ここに移動
+		m_cCommandLine.GetGrepInfo(&gi); // 2002/2/8 aroka ここに移動
 		if( !bGrepDlg ){
 			// Grepでは対象パス解析に現在のカレントディレクトリを必要とする
 			// pEditWnd->GetDocument()->SetCurDirNotitle();
@@ -286,7 +292,7 @@ bool CNormalProcess::InitializeProcess()
 	else{
 		// 2004.05.13 Moca さらにif分の中から前に移動
 		// ファイル名が与えられなくてもReadOnly指定を有効にするため．
-		bViewMode = CCommandLine::getInstance()->IsViewMode(); // 2002/2/8 aroka ここに移動
+		bViewMode = m_cCommandLine.IsViewMode(); // 2002/2/8 aroka ここに移動
 		if( fi.m_szPath[0] != L'\0' ){
 			//	Mar. 9, 2002 genta 文書タイプ指定
 			pEditWnd->OpenDocumentWhenStart(
@@ -400,9 +406,9 @@ bool CNormalProcess::InitializeProcess()
 		pEditDoc->RunAutoMacro( GetDllShareData().m_Common.m_sMacro.m_nMacroOnOpened );
 
 	// 起動時マクロオプション
-	LPCWSTR pszMacro = CCommandLine::getInstance()->GetMacro();
+	LPCWSTR pszMacro = m_cCommandLine.GetMacro();
 	if( pEditWnd->GetHwnd()  &&  pszMacro  &&  pszMacro[0] != L'\0' ){
-		LPCWSTR pszMacroType = CCommandLine::getInstance()->GetMacroType();
+		LPCWSTR pszMacroType = m_cCommandLine.GetMacroType();
 		if( pszMacroType == nullptr || pszMacroType[0] == L'\0' || _wcsicmp(pszMacroType, L"file") == 0 ){
 			pszMacroType = nullptr;
 		}
@@ -464,7 +470,7 @@ HANDLE CNormalProcess::_GetInitializeMutex() const
 {
 	MY_RUNNINGTIMER( cRunningTimer, L"NormalProcess::_GetInitializeMutex" );
 	HANDLE hMutex;
-	const auto pszProfileName = CCommandLine::getInstance()->GetProfileName();
+	const auto pszProfileName = m_cCommandLine.GetProfileName();
 	std::wstring strMutexInitName = GSTR_MUTEX_SAKURA_INIT;
 	strMutexInitName += pszProfileName;
 	hMutex = ::CreateMutex( nullptr, TRUE, strMutexInitName.c_str() );
@@ -492,10 +498,10 @@ HANDLE CNormalProcess::_GetInitializeMutex() const
 void CNormalProcess::OpenFiles( HWND hwnd )
 {
 	EditInfo fi;
-	CCommandLine::getInstance()->GetEditInfo( &fi );
-	bool bViewMode = CCommandLine::getInstance()->IsViewMode();
+	m_cCommandLine.GetEditInfo( &fi );
+	bool bViewMode = m_cCommandLine.IsViewMode();
 
-	int fileNum = CCommandLine::getInstance()->GetFileNum();
+	int fileNum = m_cCommandLine.GetFileNum();
 	if( fileNum > 0 ){
 		int nDropFileNumMax = GetDllShareData().m_Common.m_sFile.m_nDropFileNumMax - 1;
 		// ファイルドロップ数の上限に合わせる
@@ -506,7 +512,7 @@ void CNormalProcess::OpenFiles( HWND hwnd )
 		int i;
 		for( i = 0; i < fileNum; i++ ){
 			// ファイル名差し替え
-			fi.m_szPath = CCommandLine::getInstance()->GetFileName(i);
+			fi.m_szPath = m_cCommandLine.GetFileName(i);
 			bool ret = CControlTray::OpenNewEditor2( hwnd, &fi, bViewMode );
 			if( ret == false ){
 				break;
@@ -514,6 +520,6 @@ void CNormalProcess::OpenFiles( HWND hwnd )
 		}
 
 		// 用済みなので削除
-		CCommandLine::getInstance()->ClearFile();
+		m_cCommandLine.ClearFile();
 	}
 }

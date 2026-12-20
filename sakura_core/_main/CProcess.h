@@ -28,7 +28,7 @@
 */
 class CProcess : public TSingleInstance<CProcess> {
 public:
-	CProcess( HINSTANCE hInstance, LPCWSTR lpCmdLine );
+	CProcess(HINSTANCE hInstance, LPCWSTR lpCmdLine);
 	bool Run();
 	virtual ~CProcess(){}
 	virtual void RefreshString();

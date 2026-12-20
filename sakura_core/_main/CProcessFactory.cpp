@@ -19,7 +19,6 @@
 #include "CProcessFactory.h"
 #include "CControlProcess.h"
 #include "CNormalProcess.h"
-#include "CCommandLine.h"
 #include "CControlTray.h"
 #include "dlg/CDlgProfileMgr.h"
 #include "debug/CRunningTimer.h"
@@ -60,7 +59,7 @@ std::unique_ptr<CProcess> CProcessFactory::Create( HINSTANCE hInstance, LPCWSTR 
 	//
 	if( IsStartingControlProcess() ){
 		if( !IsExistControlProcess() ){
-			return std::make_unique<CControlProcess>( hInstance, lpCmdLine );
+			return std::make_unique<CControlProcess>( hInstance, lpCmdLine, m_cCommandLine );
 		}
 	}
 	else{
@@ -68,7 +67,7 @@ std::unique_ptr<CProcess> CProcessFactory::Create( HINSTANCE hInstance, LPCWSTR 
 			StartControlProcess();
 		}
 		if( WaitForInitializedControlProcess() ){	// 2006.04.10 ryoji コントロールプロセスの初期化完了待ち
-			return std::make_unique<CNormalProcess>( hInstance, lpCmdLine );
+			return std::make_unique<CNormalProcess>( hInstance, lpCmdLine, m_cCommandLine );
 		}
 	}
 	return nullptr;
@@ -80,16 +79,16 @@ bool CProcessFactory::ProfileSelect( HINSTANCE hInstance, LPCWSTR lpCmdLine )
 	//	実行ファイル名をもとに漢字コードを固定する．
 	WCHAR szExeFileName[MAX_PATH];
 	const int cchExeFileName = ::GetModuleFileName(nullptr, szExeFileName, int(std::size(szExeFileName)));
-	CCommandLine::getInstance()->ParseKanjiCodeFromFileName(szExeFileName, cchExeFileName);
+	m_cCommandLine.ParseKanjiCodeFromFileName(szExeFileName, cchExeFileName);
 
-	CCommandLine::getInstance()->ParseCommandLine(lpCmdLine);
+	m_cCommandLine.ParseCommandLine(lpCmdLine);
 
 	// コマンドラインオプションから起動プロファイルを判定する
-	bool profileSelected = CDlgProfileMgr::TrySelectProfile( CCommandLine::getInstance() );
+	bool profileSelected = CDlgProfileMgr::TrySelectProfile( &m_cCommandLine );
 	if( !profileSelected ){
 		CDlgProfileMgr dlgProf;
 		if( dlgProf.DoModal( hInstance, nullptr, 0 ) ){
-			CCommandLine::getInstance()->SetProfileName( dlgProf.m_strProfileName.c_str() );
+			m_cCommandLine.SetProfileName( dlgProf.m_strProfileName.c_str() );
 		}else{
 			return false; // プロファイルマネージャで「閉じる」を選んだ。プロセス終了
 		}
@@ -105,7 +104,7 @@ bool CProcessFactory::ProfileSelect( HINSTANCE hInstance, LPCWSTR lpCmdLine )
 */
 bool CProcessFactory::IsStartingControlProcess()
 {
-	return CCommandLine::getInstance()->IsNoWindow();
+	return m_cCommandLine.IsNoWindow();
 }
 
 /*!
@@ -117,7 +116,7 @@ bool CProcessFactory::IsStartingControlProcess()
 */
 bool CProcessFactory::IsExistControlProcess()
 {
-	const auto pszProfileName = CCommandLine::getInstance()->GetProfileName();
+	const auto pszProfileName = m_cCommandLine.GetProfileName();
 	std::wstring strMutexSakuraCp = GSTR_MUTEX_SAKURA_CP;
 	strMutexSakuraCp += pszProfileName;
  	HANDLE hMutexCP;
@@ -162,9 +161,9 @@ bool CProcessFactory::StartControlProcess()
 	WCHAR szEXE[MAX_PATH + 1];	//	アプリケーションパス名
 
 	::GetModuleFileName( nullptr, szEXE, int(std::size(szEXE)));
-	if( CCommandLine::getInstance()->IsSetProfile() ){
+	if( m_cCommandLine.IsSetProfile() ){
 		auto_snprintf_s( szCmdLineBuf, std::size(szCmdLineBuf), L"\"%s\" -NOWIN -PROF=\"%ls\"",
-			szEXE, CCommandLine::getInstance()->GetProfileName() );
+			szEXE, m_cCommandLine.GetProfileName() );
 	}else{
 		auto_snprintf_s( szCmdLineBuf, std::size(szCmdLineBuf), L"\"%s\" -NOWIN", szEXE ); // ""付加
 	}
@@ -224,7 +223,7 @@ bool CProcessFactory::WaitForInitializedControlProcess()
 	// Note: コントロールプロセス側は多重起動防止用ミューテックスを ::CreateMutex() で
 	// 作成するよりも先に初期化完了イベントを ::CreateEvent() で作成する。
 	//
-	const auto pszProfileName = CCommandLine::getInstance()->GetProfileName();
+	const auto pszProfileName = m_cCommandLine.GetProfileName();
 	std::wstring strInitEvent = GSTR_EVENT_SAKURA_CP_INITIALIZED;
 	strInitEvent += pszProfileName;
 	HANDLE hEvent;

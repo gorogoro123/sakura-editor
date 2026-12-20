@@ -15,6 +15,7 @@
 #pragma once
 
 #include "global.h"
+#include "CCommandLine.h"
 
 class CProcess;
 
@@ -33,11 +34,12 @@ class CProcess;
 class CProcessFactory {
 public:
 	std::unique_ptr<CProcess> Create( HINSTANCE hInstance, LPCWSTR lpCmdLine );
-protected:
 private:
 	bool ProfileSelect(HINSTANCE hInstance, LPCWSTR lpCmdLine);
 	bool IsStartingControlProcess();
 	bool IsExistControlProcess();
 	bool StartControlProcess();
 	bool WaitForInitializedControlProcess();	// 2006.04.10 ryoji コントロールプロセスの初期化完了イベントを待つ
+
+	CCommandLine m_cCommandLine;
 };

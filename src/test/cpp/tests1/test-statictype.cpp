@@ -10,7 +10,7 @@
 #include <Shlwapi.h>
 
 #include "util/StaticType.h"
-
+#include "_main/CCommandLine.h"
 #include "_main/CNormalProcess.h"
 
 /*!
@@ -18,9 +18,11 @@
  */
 TEST(StaticVector, push_back)
 {
+	CCommandLine cCommandLine;
+
 	// メモリ確保失敗時に表示するメッセージボックスで、
 	// 「アプリ名」を取得するためにプロセスのインスタンスが必要。
-	CNormalProcess cProcess(::GetModuleHandle(nullptr), L"");
+	CNormalProcess cProcess(::GetModuleHandle(nullptr), L"", cCommandLine);
 
 	// サイズ1の配列を用意する
 	auto vec = StaticVector<long long, 1>();
