@@ -38,7 +38,6 @@
 #include "dlg/CDlgSetCharSet.h"
 #include "outline/CDlgFuncList.h"
 #include "env/CHokanMgr.h"
-#include "util/design_template.h"
 #include "doc/CDocListener.h"
 #include "uiparts/CMenuDrawer.h"
 #include "cxx/ResourceHolder.hpp"
@@ -78,8 +77,7 @@ struct STabGroupInfo {
 // 2007.10.30 kobake IsFuncEnable,IsFuncCheckedをFunccode.hに移動
 // 2007.10.30 kobake OnHelp_MenuItemをCEditAppに移動
 class CEditWnd final
-	: public TSingleInstance<CEditWnd>
-, public CDocListener
+	: public CDocListener
 , public CDropTargetHandler
 {
 private:
@@ -432,5 +430,3 @@ private:
 public:
 	ESelectCountMode	m_nSelectCountMode = SELECT_COUNT_TOGGLE; // 選択文字カウント方法
 };
-
-CEditWnd& GetEditWnd();
