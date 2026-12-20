@@ -192,7 +192,8 @@ static LRESULT CALLBACK CControlTrayWndProc(
 /////////////////////////////////////////////////////////////////////////////
 // CControlTray
 //	@date 2002.2.17 YAZAKI CShareDataのインスタンスは、CProcessにひとつあるのみ。
-CControlTray::CControlTray()
+CControlTray::CControlTray(CCommandLine& cCommandLine)
+: m_cCommandLine(cCommandLine)
 {
 	/* 共有データ構造体のアドレスを返す */
 	m_pShareData = &GetDllShareData();
@@ -214,7 +215,7 @@ HWND CControlTray::Create( HINSTANCE hInstance )
 
 	//同名同クラスのウィンドウが既に存在していたら、失敗
 	m_hInstance = hInstance;
-	const auto pszProfileName = CCommandLine::getInstance()->GetProfileName();
+	const auto pszProfileName = m_cCommandLine.GetProfileName();
 	std::wstring strCEditAppName = GSTR_CEDITAPP;
 	strCEditAppName += pszProfileName;
 	HWND hwndWork = ::FindWindow( strCEditAppName.c_str(), strCEditAppName.c_str() );
@@ -295,9 +296,9 @@ bool CControlTray::CreateTrayIcon( [[maybe_unused]] HWND hWnd )
 		GetAppVersionInfo( &dwVersionMS, &dwVersionLS );
 
 		std::wstring profname;
-		if( CCommandLine::getInstance()->GetProfileName()[0] != L'\0' ){
+		if( m_cCommandLine.GetProfileName()[0] != L'\0' ){
 			profname = L" ";
-			profname += CCommandLine::getInstance()->GetProfileName();
+			profname += m_cCommandLine.GetProfileName();
 		}
 		auto_snprintf_s(pszTips, std::size(pszTips), L"%s %d.%d.%d.%d%ls",		//Jul. 06, 2001 jepro UR はもう付けなくなったのを忘れていた
 			LS(STR_GSTR_APPNAME),
@@ -1149,8 +1150,8 @@ bool CControlTray::OpenNewEditor(
 		cCmdLineBuf.AppendF( L" -GROUP=%d", CAppNodeManager::getInstance()->GetFreeGroupId() );
 	}
 
-	if( CCommandLine::getInstance()->IsSetProfile() ){
-		cCmdLineBuf.AppendF( L" -PROF=\"%ls\"", CCommandLine::getInstance()->GetProfileName() );
+	if (CCommandLine::getInstance()->IsSetProfile()) {
+		cCmdLineBuf.AppendF( L" -PROF=\"%ls\"", CCommandLine::getInstance()->GetProfileName());
 	}
 
 	// 追加のコマンドラインオプション

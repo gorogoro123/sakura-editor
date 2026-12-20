@@ -6,7 +6,7 @@
 */
 #include "pch.h"
 #include "mem/CMemory.h"
-
+#include "_main/CCommandLine.h"
 #include "_main/CNormalProcess.h"
 
 /*!
@@ -90,10 +90,11 @@ TEST(CMemory, SwapHLByte)
 TEST(CMemory, OverHeapMaxReq)
 {
 	CMemory cmem;
+	CCommandLine cCommandLine;
 
 	// メモリ確保失敗時に表示するメッセージボックスで、
 	// 「アプリ名」を取得するためにプロセスのインスタンスが必要。
-	CNormalProcess cProcess(::GetModuleHandle(nullptr), L"");
+	CNormalProcess cProcess(::GetModuleHandle(nullptr), L"", cCommandLine);
 
 	// _HEAP_MAXREQを越える値を指定すると、メモリは確保されない
 	cmem.AllocBuffer(static_cast<unsigned>(_HEAP_MAXREQ) + 1);
@@ -117,10 +118,11 @@ TEST(CMemory, OverHeapMaxReq)
 TEST(CMemory, OverMaxSize)
 {
 	CMemory cmem;
+	CCommandLine cCommandLine;
 
 	// メモリ確保失敗時に表示するメッセージボックスで、
 	// 「アプリ名」を取得するためにプロセスのインスタンスが必要。
-	CNormalProcess cProcess(::GetModuleHandle(nullptr), L"");
+	CNormalProcess cProcess(::GetModuleHandle(nullptr), L"", cCommandLine);
 
 	// INT_MAXを越える値を指定すると、メモリは確保されない
 	cmem.AllocBuffer(static_cast<unsigned>(INT_MAX) + 1);

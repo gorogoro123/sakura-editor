@@ -21,6 +21,7 @@
 #include "func/Funccode.h"
 #include "sakura_rc.h"
 #include "sakura.hh"
+#include "_main/CCommandLine.h"
 
 struct SProfileSettings
 {

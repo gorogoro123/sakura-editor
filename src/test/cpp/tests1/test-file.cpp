@@ -162,7 +162,7 @@ TEST(file, GetIniFileName_InProcessDefaultProfileUnInitialized)
 	pCommandLine->ParseCommandLine(LR"(-PROF="")", false);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="")");
+	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
 
 	// exeファイルの拡張子をiniに変えたパスが返る
 	auto path = GetExeFileName().replace_extension(L".ini");
@@ -180,7 +180,7 @@ TEST(file, GetIniFileName_InProcessNamedProfileUnInitialized)
 	pCommandLine->ParseCommandLine(LR"(-PROF="profile1")", false);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="profile1")");
+	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
 
 	// exeファイルの拡張子をiniに変えたパスの最後のフォルダーにプロファイル名を加えたパスが返る
 	auto iniPath = GetExeFileName().replace_extension(L".ini");
@@ -236,7 +236,7 @@ TEST_F(CExeIniTest, GetIniFileName_PrivateRoamingAppData)
 	pCommandLine->ParseCommandLine(LR"(-PROF="profile1")", false);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="profile1")");
+	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
 
 	// 設定を書き込む
 	::WritePrivateProfileString(L"Settings", L"MultiUser", L"1", exeIniPath.c_str());
@@ -267,7 +267,7 @@ TEST_F(CExeIniTest, GetIniFileName_PrivateDesktop)
 	pCommandLine->ParseCommandLine(LR"(-PROF="")", false);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="")");
+	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
 
 	// 設定を書き込む
 	::WritePrivateProfileString(L"Settings", L"MultiUser", L"1", exeIniPath.c_str());
@@ -298,7 +298,7 @@ TEST_F(CExeIniTest, GetIniFileName_PrivateProfile)
 	pCommandLine->ParseCommandLine(LR"(-PROF="")", false);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="")");
+	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
 
 	// 設定を書き込む
 	::WritePrivateProfileString(L"Settings", L"MultiUser", L"1", exeIniPath.c_str());
@@ -329,7 +329,7 @@ TEST_F(CExeIniTest, GetIniFileName_PrivateDocument)
 	pCommandLine->ParseCommandLine(LR"(-PROF="")", false);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="")");
+	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
 
 	// 設定を書き込む
 	::WritePrivateProfileString(L"Settings", L"MultiUser", L"1", exeIniPath.c_str());
@@ -387,7 +387,7 @@ TEST(file, GetInidirOrExedir)
 	pCommandLine->ParseCommandLine(LR"(-PROF="profile1")", false);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="profile1")");
+	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
 
 	std::wstring buf(_MAX_PATH, L'\0');
 

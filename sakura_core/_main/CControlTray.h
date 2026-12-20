@@ -33,6 +33,7 @@ struct SLoadInfo;
 struct EditInfo;
 struct DLLSHAREDATA;
 class CPropertyManager;
+class CCommandLine;
 
 //!	常駐部の管理
 /*!
@@ -61,7 +62,7 @@ public:
 	/*
 	||  Constructors
 	*/
-	CControlTray();
+	CControlTray(CCommandLine& cCommandLine);
 	~CControlTray();
 
 	/*
@@ -140,4 +141,5 @@ private:
 	CImageListMgr	m_hIcons;
 
 	SFilePath		m_szLanguageDll;
+	CCommandLine& m_cCommandLine;
 };

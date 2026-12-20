@@ -8,7 +8,7 @@
 #include "util/window.h"
 
 #include "env/ShareDataTestSuite.hpp"
-
+#include "_main/CCommandLine.h"
 #include "_main/CControlTray.h"
 
 #include "config/system_constants.h"
@@ -34,6 +34,7 @@ struct TrayWndTest : public ::testing::Test, public env::ShareDataTestSuite {
 		TearDownShareData();
 	}
 
+	CCommandLine cCommandLine;
 	CControlTrayHolder pcTrayWnd = nullptr;
 
 	/*!
@@ -41,7 +42,7 @@ struct TrayWndTest : public ::testing::Test, public env::ShareDataTestSuite {
 	 */
 	void SetUp() override {
 		// テストクラスをインスタンス化する
-		pcTrayWnd = std::make_unique<CControlTray>();
+		pcTrayWnd = std::make_unique<CControlTray>(cCommandLine);
 	}
 
 	/*!

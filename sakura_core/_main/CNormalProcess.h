@@ -19,6 +19,8 @@
 #include "CEditApp.h"
 #include "util/design_template.h"
 
+class CCommandLine;
+
 /*-----------------------------------------------------------------------
 クラスの宣言
 -----------------------------------------------------------------------*/
@@ -30,10 +32,7 @@
 class CNormalProcess final : public CProcess {
 public:
 	//コンストラクタ・デストラクタ
-	CNormalProcess( HINSTANCE hInstance, LPCWSTR lpCmdLine )
-	: CProcess(hInstance, lpCmdLine)
-	{
-	}
+	CNormalProcess( HINSTANCE hInstance, LPCWSTR lpCmdLine, CCommandLine& cCommandLine );
 	~CNormalProcess() = default;
 
 protected:
@@ -50,4 +49,5 @@ protected:
 private:
 	CEditApp*	m_pcEditApp = nullptr;	//2007.10.23 kobake
 	CMigemo		m_cMigemo;
+	CCommandLine& m_cCommandLine;
 };
