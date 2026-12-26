@@ -43,6 +43,9 @@ public:
 
 	[[nodiscard]] const CShareData* GetShareDataPtr() const { return &m_cShareData; }
 
+	bool IsSetProfile() const;
+	LPCWSTR GetProfileName() const;
+
 protected:
 	virtual bool InitializeProcess();
 	virtual bool MainLoop() = 0;

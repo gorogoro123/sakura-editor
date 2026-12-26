@@ -26,6 +26,7 @@
 #include "util/window.h"
 #include "config/system_constants.h"
 #include "config/app_constants.h"
+#include "_main/CProcess.h"
 
 enum EExpParamName
 {
@@ -51,8 +52,7 @@ std::wstring ExParam_LongName( EExpParamName eLongParam )
 	switch( eLongParam ){
 	case EExpParamName_profile:
 		{
-			LPCWSTR pszProf = CCommandLine::getInstance()->GetProfileName();
-			return pszProf;
+			return CProcess::getInstance()->GetProfileName();
 		}
 		break;
 	default:

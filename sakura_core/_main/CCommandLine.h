@@ -34,7 +34,7 @@
 /*!
  * @brief コマンドラインパーサ クラス
  */
-class CCommandLine : public TInstanceHolder<CCommandLine> {
+class CCommandLine {
 public:
 	CCommandLine() = default;
 
