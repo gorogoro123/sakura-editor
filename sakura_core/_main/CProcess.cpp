@@ -22,6 +22,7 @@
 #include "env/DLLSHAREDATA.h"
 #include "config/app_constants.h"
 #include "CSelectLang.h"
+#include "_main/CCommandLine.h"
 
 /*!
 	@brief プロセス基底クラス
@@ -31,9 +32,10 @@
 */
 CProcess::CProcess(
 	HINSTANCE	hInstance,		//!< handle to process instance
-	[[maybe_unused]] LPCWSTR		lpCmdLine		//!< pointer to command line
+	CCommandLine& cCommandLine
 )
-: m_hInstance( hInstance )
+: m_hInstance( hInstance ),
+m_cCommandLine(cCommandLine)
 {
 }
 
@@ -56,8 +58,10 @@ std::filesystem::path CProcess::GetIniFileName() const
 */
 bool CProcess::InitializeProcess()
 {
+	const auto pszProfileName = m_cCommandLine.GetProfileName();
+
 	/* 共有データ構造体のアドレスを返す */
-	if( !GetShareData().InitShareData() ){
+	if( !GetShareData().InitShareData(pszProfileName) ){
 		//	適切なデータを得られなかった
 		::MYMESSAGEBOX( nullptr, MB_OK | MB_ICONERROR,
 			LS(STR_GSTR_APPNAME), L"異なるバージョンのエディタを同時に起動することはできません。" );

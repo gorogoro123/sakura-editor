@@ -192,7 +192,7 @@ struct WinMainTest : public ::testing::TestWithParam<const wchar_t*> {
 		commandLine.ParseCommandLine(strCommandLine.c_str(), false);
 
 		// プロセスのインスタンスを用意する
-		CControlProcess dummy(nullptr, strCommandLine.data(), commandLine);
+		CControlProcess dummy(nullptr, commandLine);
 
 		// INIファイルのパスを取得
 		iniPath = GetIniFileName();

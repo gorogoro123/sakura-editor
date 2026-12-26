@@ -107,7 +107,7 @@ std::filesystem::path CDlgProfileMgr::GetProfileMgrFileName()
 std::filesystem::path CDlgProfileMgr::GetProfileDirectory(std::wstring_view name)
 {
 	auto privateIniDir = GetIniFileName().parent_path();
-	if (const auto profileName = GetProfileName(); *profileName) {
+	if (const auto profileName = m_cCommandLine.GetProfileName(); *profileName) {
 		privateIniDir = privateIniDir.parent_path();
 	}
 	return privateIniDir.append(name).append(L"a.txt").remove_filename();

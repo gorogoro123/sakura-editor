@@ -30,15 +30,6 @@ HINSTANCE G_AppInstance()
 }
 
 /*!
- * 起動時に指定されたプロファイル名を取得する
- */
-LPCWSTR GetProfileName() noexcept
-{
-	const auto cmdline = CCommandLine::getInstance();
-	return cmdline ? cmdline->GetProfileName() : L"";
-}
-
-/*!
  * コンストラクタ
  */
 SSearchOption::SSearchOption() noexcept

@@ -179,7 +179,7 @@ TEST(file, GetProfileMgrFileName_NoArg1)
 	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
+	CControlProcess dummy(nullptr, cCommandLine);
 
 	// iniファイルの拡張子を_prof.iniに変えたパスが返る
 	const auto profileMgrIniPath = GetIniFileName().replace_extension().concat(L"_prof.ini");
@@ -198,7 +198,7 @@ TEST(file, GetProfileMgrFileName_NoArg2)
 	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
+	CControlProcess dummy(nullptr, cCommandLine);
 
 	// iniファイルの拡張子を_prof.iniに変えたパスが返る
 	const auto profileMgrIniPath = GetIniFileName().parent_path().parent_path().append(GetIniFileName().replace_extension().concat(L"_prof.ini").filename().c_str());
@@ -217,7 +217,7 @@ TEST(file, GetProfileMgrFileName_DefaultProfile1)
 	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
+	CControlProcess dummy(nullptr, cCommandLine);
 
 	// 設定フォルダーのパスが返る
 	const auto iniDir = GetExeFileName().replace_filename(L"").append("a.txt").remove_filename();
@@ -236,7 +236,7 @@ TEST(file, GetProfileMgrFileName_DefaultProfile2)
 	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
+	CControlProcess dummy(nullptr, cCommandLine);
 
 	// 設定フォルダーのパスが返る
 	const auto iniDir = GetIniFileName().parent_path().parent_path().append("a.txt").remove_filename();
@@ -255,7 +255,7 @@ TEST(file, GetProfileMgrFileName_NamedProfile1)
 	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
+	CControlProcess dummy(nullptr, cCommandLine);
 
 	// テスト用プロファイル名
 	constexpr auto profile = L"profile1";
@@ -277,7 +277,7 @@ TEST(file, GetProfileMgrFileName_NamedProfile2)
 	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
-	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
+	CControlProcess dummy(nullptr, cCommandLine);
 
 	// テスト用プロファイル名
 	constexpr auto profile = L"profile1";

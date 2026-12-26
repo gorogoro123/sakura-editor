@@ -32,7 +32,7 @@ class CCommandLine;
 class CNormalProcess final : public CProcess {
 public:
 	//コンストラクタ・デストラクタ
-	CNormalProcess( HINSTANCE hInstance, LPCWSTR lpCmdLine, CCommandLine& cCommandLine );
+	CNormalProcess( HINSTANCE hInstance, CCommandLine& cCommandLine );
 	~CNormalProcess() = default;
 
 protected:
@@ -49,5 +49,4 @@ protected:
 private:
 	CEditApp*	m_pcEditApp = nullptr;	//2007.10.23 kobake
 	CMigemo		m_cMigemo;
-	CCommandLine& m_cCommandLine;
 };

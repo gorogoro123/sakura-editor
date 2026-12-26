@@ -59,7 +59,7 @@ std::unique_ptr<CProcess> CProcessFactory::Create( HINSTANCE hInstance, LPCWSTR 
 	//
 	if( IsStartingControlProcess() ){
 		if( !IsExistControlProcess() ){
-			return std::make_unique<CControlProcess>( hInstance, lpCmdLine, m_cCommandLine );
+			return std::make_unique<CControlProcess>( hInstance, m_cCommandLine );
 		}
 	}
 	else{
@@ -67,7 +67,7 @@ std::unique_ptr<CProcess> CProcessFactory::Create( HINSTANCE hInstance, LPCWSTR 
 			StartControlProcess();
 		}
 		if( WaitForInitializedControlProcess() ){	// 2006.04.10 ryoji コントロールプロセスの初期化完了待ち
-			return std::make_unique<CNormalProcess>( hInstance, lpCmdLine, m_cCommandLine );
+			return std::make_unique<CNormalProcess>( hInstance, m_cCommandLine );
 		}
 	}
 	return nullptr;

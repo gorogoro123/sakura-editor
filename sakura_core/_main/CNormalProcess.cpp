@@ -40,9 +40,8 @@
 #include "env/CShareData.h"
 #include "config/system_constants.h"
 
-CNormalProcess::CNormalProcess( HINSTANCE hInstance, LPCWSTR lpCmdLine, CCommandLine& cCommandLine )
-: CProcess(hInstance, lpCmdLine),
-m_cCommandLine(cCommandLine)
+CNormalProcess::CNormalProcess( HINSTANCE hInstance, CCommandLine& cCommandLine )
+: CProcess(hInstance, cCommandLine)
 {
 }
 
