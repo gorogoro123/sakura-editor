@@ -99,3 +99,13 @@ void CProcess::RefreshString()
 {
 	m_cShareData.RefreshString();
 }
+
+bool CProcess::IsSetProfile() const
+{
+	return m_cCommandLine.IsSetProfile();
+}
+
+LPCWSTR CProcess::GetProfileName() const
+{
+	return m_cCommandLine.GetProfileName();
+}

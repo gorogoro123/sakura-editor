@@ -55,6 +55,7 @@
 #include "config/app_constants.h"
 #include "env/CFileNameManager.h"
 #include "dlg/CDlgProfileMgr.h"
+#include "_main/CProcess.h"
 
 #define ID_HOTKEY_TRAYMENU	0x1234
 
@@ -1165,8 +1166,8 @@ bool CControlTray::OpenNewEditor(
 		cCmdLineBuf.AppendF( L" -GROUP=%d", CAppNodeManager::getInstance()->GetFreeGroupId() );
 	}
 
-	if (CCommandLine::getInstance()->IsSetProfile()) {
-		cCmdLineBuf.AppendF( L" -PROF=\"%ls\"", CCommandLine::getInstance()->GetProfileName());
+	if (CProcess::getInstance()->IsSetProfile()) {
+		cCmdLineBuf.AppendF( L" -PROF=\"%ls\"", CProcess::getInstance()->GetProfileName());
 	}
 
 	// 追加のコマンドラインオプション
