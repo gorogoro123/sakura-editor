@@ -46,21 +46,21 @@ static const DWORD p_helpids[] = {
 };
 
 //! コマンドラインだけでプロファイルが確定するか調べる
-bool CDlgProfileMgr::TrySelectProfile( CCommandLine* pcCommandLine ) noexcept
+bool CDlgProfileMgr::TrySelectProfile() noexcept
 {
 	SProfileSettings settings;
 	bool bSettingLoaded = ReadProfSettings( settings );
 
 	bool bDialog;
-	if( pcCommandLine->IsProfileMgr() ){		// コマンドラインでプロファイルマネージャの表示が指定されている
+	if( m_cCommandLine.IsProfileMgr() ){		// コマンドラインでプロファイルマネージャの表示が指定されている
 		bDialog = true;
-	}else if( pcCommandLine->IsSetProfile() ){	// コマンドラインでプロファイル名が指定されている
+	}else if( m_cCommandLine.IsSetProfile() ){	// コマンドラインでプロファイル名が指定されている
 		bDialog = false;
 	}else if( !bSettingLoaded ){				// プロファイル設定がなかった
 		bDialog = false;
 	}else if( 0 < settings.m_nDefaultIndex && settings.m_nDefaultIndex <= static_cast<int>(settings.m_vProfList.size()) ){
 		// プロファイル設定のデフォルトインデックス値から該当のプロファイル名が指定されたものとして動作する
-		pcCommandLine->SetProfileName( settings.m_vProfList[settings.m_nDefaultIndex - 1].c_str() );
+		m_cCommandLine.SetProfileName( settings.m_vProfList[settings.m_nDefaultIndex - 1].c_str() );
 		bDialog = false;
 	}else{
 		// プロファイル設定のデフォルトインデックス値が不正なのでプロファイルマネージャを表示して設定更新を促す
@@ -75,8 +75,9 @@ bool CDlgProfileMgr::TrySelectProfile( CCommandLine* pcCommandLine ) noexcept
 	return !bDialog;
 }
 
-CDlgProfileMgr::CDlgProfileMgr()
-: CDialog(false, false)
+CDlgProfileMgr::CDlgProfileMgr(CCommandLine& cCommandLine)
+: CDialog(false, false),
+ m_cCommandLine(cCommandLine)
 {
 	return;
 }
@@ -90,10 +91,10 @@ int CDlgProfileMgr::DoModal( HINSTANCE hInstance, HWND hwndParent, LPARAM lParam
 /*!
 	@brief プロファイルマネージャ設定ファイルパスを取得する
  */
-std::filesystem::path GetProfileMgrFileName()
+std::filesystem::path CDlgProfileMgr::GetProfileMgrFileName()
 {
 	auto privateIniPath = GetIniFileName();
-	if (const auto* pCommandLine = CCommandLine::getInstance(); pCommandLine->IsSetProfile() && *pCommandLine->GetProfileName()) {
+	if (m_cCommandLine.IsSetProfile() && *m_cCommandLine.GetProfileName()) {
 		auto filename = privateIniPath.filename();
 		privateIniPath = privateIniPath.parent_path().parent_path().append(filename.c_str());
 	}
@@ -103,7 +104,7 @@ std::filesystem::path GetProfileMgrFileName()
 /*!
 	指定したプロファイルの設定保存先ディレクトリを取得する
  */
-std::filesystem::path GetProfileDirectory(std::wstring_view name)
+std::filesystem::path CDlgProfileMgr::GetProfileDirectory(std::wstring_view name)
 {
 	auto privateIniDir = GetIniFileName().parent_path();
 	if (const auto profileName = GetProfileName(); *profileName) {
@@ -116,7 +117,7 @@ std::filesystem::path GetProfileDirectory(std::wstring_view name)
 	既存コード互換用関数
 	指定したプロファイルの設定保存先ディレクトリを返す。
  */
-[[nodiscard]] std::wstring GetProfileMgrFileName(std::wstring_view name)
+[[nodiscard]] std::wstring CDlgProfileMgr::GetProfileMgrFileName(std::wstring_view name)
 {
 	return GetProfileDirectory(name);
 }
@@ -476,7 +477,7 @@ void CDlgProfileMgr::ClearDefaultProf()
 	}
 }
 
-static bool IOProfSettings( SProfileSettings& settings, bool bWrite )
+bool CDlgProfileMgr::IOProfSettings( SProfileSettings& settings, bool bWrite )
 {
 	CDataProfile cProf;
 	if( bWrite ){

@@ -48,9 +48,9 @@ protected:
 	void SetUp() override {
 		// コマンドラインのインスタンスを用意する
 		CCommandLine cCommandLine;
-
+		CDlgProfileMgr dlgProf(cCommandLine);
 		// プロファイルマネージャ設定ファイルのパスを生成
-		profileMgrIniPath = GetProfileMgrFileName();
+		profileMgrIniPath = dlgProf.GetProfileMgrFileName();
 		if( fexist( profileMgrIniPath.c_str() ) ){
 			// プロファイルマネージャー設定を削除する
 			std::filesystem::remove( profileMgrIniPath );
@@ -74,7 +74,9 @@ TEST_F( CDlgProfileMgrTest, TrySelectProfile_001 )
 	// プロファイルマネージャ表示オプションが付いてたらプロファイルは確定しない
 	CCommandLine cCommandLine;
 	cCommandLine.ParseCommandLine( L"-PROFMGR", false );
-	ASSERT_FALSE( CDlgProfileMgr::TrySelectProfile( &cCommandLine ) );
+	CDlgProfileMgr profMgr(cCommandLine);
+
+	ASSERT_FALSE(profMgr.TrySelectProfile() );
 }
 
 /*!
@@ -85,7 +87,8 @@ TEST_F( CDlgProfileMgrTest, TrySelectProfile_002 )
 	// プロファイル名が指定されていたらプロファイルは確定する
 	CCommandLine cCommandLine;
 	cCommandLine.ParseCommandLine( L"-PROF=執筆用", false );
-	ASSERT_TRUE( CDlgProfileMgr::TrySelectProfile( &cCommandLine ) );
+	CDlgProfileMgr profMgr(cCommandLine);
+	ASSERT_TRUE(profMgr.TrySelectProfile() );
 }
 
 /*!
@@ -95,7 +98,8 @@ TEST_F( CDlgProfileMgrTest, TrySelectProfile_003 )
 {
 	// プロファイルマネージャー設定がなかったらプロファイルは確定する
 	CCommandLine cCommandLine;
-	ASSERT_TRUE( CDlgProfileMgr::TrySelectProfile( &cCommandLine ) );
+	CDlgProfileMgr profMgr(cCommandLine);
+	ASSERT_TRUE(profMgr.TrySelectProfile() );
 }
 
 /*!
@@ -117,7 +121,8 @@ TEST_F( CDlgProfileMgrTest, TrySelectProfile_004 )
 
 	// プロファイルマネージャー設定にデフォルト定義があればプロファイルは確定する
 	CCommandLine cCommandLine;
-	ASSERT_TRUE( CDlgProfileMgr::TrySelectProfile( &cCommandLine ) );
+	CDlgProfileMgr profMgr(cCommandLine);
+	ASSERT_TRUE(profMgr.TrySelectProfile() );
 }
 
 /*!
@@ -139,7 +144,8 @@ TEST_F( CDlgProfileMgrTest, TrySelectProfile_005 )
 
 	// プロファイルマネージャー設定のデフォルト定義がおかしればプロファイルは確定しない
 	CCommandLine cCommandLine;
-	ASSERT_FALSE( CDlgProfileMgr::TrySelectProfile( &cCommandLine ) );
+	CDlgProfileMgr profMgr(cCommandLine);
+	ASSERT_FALSE(profMgr.TrySelectProfile() );
 }
 
 /*!
@@ -157,7 +163,8 @@ TEST_F( CDlgProfileMgrTest, TrySelectProfile_006 )
 
 	// プロファイルマネージャー設定が空定義ならプロファイルは確定しない
 	CCommandLine cCommandLine;
-	ASSERT_FALSE( CDlgProfileMgr::TrySelectProfile( &cCommandLine ) );
+	CDlgProfileMgr profMgr(cCommandLine);
+	ASSERT_FALSE(profMgr.TrySelectProfile() );
 }
 
 /*!
@@ -169,13 +176,14 @@ TEST(file, GetProfileMgrFileName_NoArg1)
 	CCommandLine cCommandLine;
 	auto pCommandLine = &cCommandLine;
 	pCommandLine->ParseCommandLine(LR"(-PROF="")", false);
+	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
 	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
 
 	// iniファイルの拡張子を_prof.iniに変えたパスが返る
 	const auto profileMgrIniPath = GetIniFileName().replace_extension().concat(L"_prof.ini");
-	ASSERT_STREQ(profileMgrIniPath.c_str(), GetProfileMgrFileName().c_str());
+	ASSERT_STREQ(profileMgrIniPath.c_str(), profMgr.GetProfileMgrFileName().c_str());
 }
 
 /*!
@@ -187,13 +195,14 @@ TEST(file, GetProfileMgrFileName_NoArg2)
 	CCommandLine cCommandLine;
 	auto pCommandLine = &cCommandLine;
 	pCommandLine->ParseCommandLine(LR"(-PROF="profile1")", false);
+	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
 	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
 
 	// iniファイルの拡張子を_prof.iniに変えたパスが返る
 	const auto profileMgrIniPath = GetIniFileName().parent_path().parent_path().append(GetIniFileName().replace_extension().concat(L"_prof.ini").filename().c_str());
-	ASSERT_STREQ(profileMgrIniPath.c_str(), GetProfileMgrFileName().c_str());
+	ASSERT_STREQ(profileMgrIniPath.c_str(), profMgr.GetProfileMgrFileName().c_str());
 }
 
 /*!
@@ -205,13 +214,14 @@ TEST(file, GetProfileMgrFileName_DefaultProfile1)
 	CCommandLine cCommandLine;
 	auto pCommandLine = &cCommandLine;
 	pCommandLine->ParseCommandLine(LR"(-PROF="")", false);
+	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
 	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
 
 	// 設定フォルダーのパスが返る
 	const auto iniDir = GetExeFileName().replace_filename(L"").append("a.txt").remove_filename();
-	ASSERT_STREQ(iniDir.c_str(), GetProfileMgrFileName(L"").c_str());
+	ASSERT_STREQ(iniDir.c_str(), profMgr.GetProfileMgrFileName(L"").c_str());
 }
 
 /*!
@@ -223,13 +233,14 @@ TEST(file, GetProfileMgrFileName_DefaultProfile2)
 	CCommandLine cCommandLine;
 	auto pCommandLine = &cCommandLine;
 	pCommandLine->ParseCommandLine(LR"(-PROF="profile1")", false);
+	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
 	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
 
 	// 設定フォルダーのパスが返る
 	const auto iniDir = GetIniFileName().parent_path().parent_path().append("a.txt").remove_filename();
-	ASSERT_STREQ(iniDir.c_str(), GetProfileMgrFileName(L"").c_str());
+	ASSERT_STREQ(iniDir.c_str(), profMgr.GetProfileMgrFileName(L"").c_str());
 }
 
 /*!
@@ -241,6 +252,7 @@ TEST(file, GetProfileMgrFileName_NamedProfile1)
 	CCommandLine cCommandLine;
 	auto pCommandLine = &cCommandLine;
 	pCommandLine->ParseCommandLine(LR"(-PROF="")", false);
+	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
 	CControlProcess dummy(nullptr, LR"(-PROF="")", cCommandLine);
@@ -250,7 +262,7 @@ TEST(file, GetProfileMgrFileName_NamedProfile1)
 
 	// 指定したプロファイルの設定保存先フォルダーのパスが返る
 	const auto profileDir = GetExeFileName().replace_filename(profile).append("a.txt").remove_filename();
-	ASSERT_STREQ(profileDir.c_str(), GetProfileMgrFileName(profile).c_str());
+	ASSERT_STREQ(profileDir.c_str(), profMgr.GetProfileMgrFileName(profile).c_str());
 }
 
 /*!
@@ -262,6 +274,7 @@ TEST(file, GetProfileMgrFileName_NamedProfile2)
 	CCommandLine cCommandLine;
 	auto pCommandLine = &cCommandLine;
 	pCommandLine->ParseCommandLine(LR"(-PROF="profile1")", false);
+	CDlgProfileMgr profMgr(cCommandLine);
 
 	// プロセスのインスタンスを用意する
 	CControlProcess dummy(nullptr, LR"(-PROF="profile1")", cCommandLine);
@@ -271,5 +284,5 @@ TEST(file, GetProfileMgrFileName_NamedProfile2)
 
 	// 指定したプロファイルの設定保存先フォルダーのパスが返る
 	const auto profileDir = GetIniFileName().parent_path().parent_path().append(profile).append("a.txt").remove_filename();
-	ASSERT_STREQ(profileDir.c_str(), GetProfileMgrFileName(profile).c_str());
+	ASSERT_STREQ(profileDir.c_str(), profMgr.GetProfileMgrFileName(profile).c_str());
 }
