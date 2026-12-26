@@ -750,3 +750,6 @@ constexpr auto MYWM_GETLINECOUNT = (WM_APP+226);
 
 //! 指定行にジャンプ(F_JUMP)
 constexpr auto MYWM_JUMP = (WM_APP+227);
+
+//! プロファイルマネージャ
+constexpr auto MYWM_PROFILE = (WM_APP+228);
