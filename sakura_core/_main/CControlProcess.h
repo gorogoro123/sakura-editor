@@ -35,7 +35,7 @@ class CCommandLine;
 */
 class CControlProcess final : public CProcess {
 public:
-	CControlProcess( HINSTANCE hInstance, LPCWSTR lpCmdLine, CCommandLine& cCommandLine );
+	CControlProcess( HINSTANCE hInstance, CCommandLine& cCommandLine );
 	~CControlProcess();
 
 	std::filesystem::path GetIniFileName() const override;
@@ -53,5 +53,4 @@ private:
 	HANDLE			m_hMutexCP = nullptr;				//!< コントロールプロセスミューテックス
 	HANDLE			m_hEventCPInitialized = nullptr;	//!< コントロールプロセス初期化完了イベント 2006.04.10 ryoji
 	std::unique_ptr<CControlTray> m_pcTray;
-	CCommandLine& m_cCommandLine;
 };

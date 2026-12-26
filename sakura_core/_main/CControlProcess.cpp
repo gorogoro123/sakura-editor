@@ -233,9 +233,8 @@ void CControlProcess::OnExitProcess()
 	GetDllShareData().m_sHandles.m_hwndTray = nullptr;
 }
 
-CControlProcess::CControlProcess( HINSTANCE hInstance, LPCWSTR lpCmdLine, CCommandLine& cCommandLine )
-:  CProcess( hInstance, lpCmdLine ),
-m_cCommandLine(cCommandLine)
+CControlProcess::CControlProcess( HINSTANCE hInstance, CCommandLine& cCommandLine )
+: CProcess( hInstance, cCommandLine)
 {
 }
 

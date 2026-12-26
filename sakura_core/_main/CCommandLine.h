@@ -68,7 +68,10 @@ public:
 	int GetGroupId() const noexcept { return m_nGroup; }	// 2007.06.26 ryoji
 	LPCWSTR GetMacro() const noexcept { return m_cmMacro.GetStringPtr(); }
 	LPCWSTR GetMacroType() const noexcept { return m_cmMacroType.GetStringPtr(); }
-	LPCWSTR GetProfileName() const noexcept { return m_cmProfile.GetStringPtr(); }
+	LPCWSTR GetProfileName() const noexcept {
+		const auto pszProfileName = m_cmProfile.GetStringPtr();
+		return pszProfileName ? pszProfileName : L"";  
+	}
 	bool IsSetProfile() const noexcept { return m_bSetProfile; }
 	void SetProfileName(LPCWSTR s){
 		m_bSetProfile = true;

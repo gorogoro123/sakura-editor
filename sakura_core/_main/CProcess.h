@@ -20,6 +20,8 @@
 #include "util/design_template.h"
 #include "env/CShareData.h"
 
+class CCommandLine;
+
 /*-----------------------------------------------------------------------
 クラスの宣言
 -----------------------------------------------------------------------*/
@@ -28,28 +30,26 @@
 */
 class CProcess : public TSingleInstance<CProcess> {
 public:
-	CProcess(HINSTANCE hInstance, LPCWSTR lpCmdLine);
+	CProcess(HINSTANCE hInstance, CCommandLine& cCommandLine );
 	bool Run();
 	virtual ~CProcess(){}
 	virtual void RefreshString();
 
 	virtual std::filesystem::path GetIniFileName() const;
 
-protected:
-	CProcess();
-	virtual bool InitializeProcess();
-	virtual bool MainLoop() = 0;
-	virtual void OnExitProcess() = 0;
-
-protected:
-	void			SetMainWindow(HWND hwnd){ m_hWnd = hwnd; }
-
-public:
 	HINSTANCE		GetProcessInstance() const{ return m_hInstance; }
 	CShareData&		GetShareData()   { return m_cShareData; }
 	HWND			GetMainWindow() const{ return m_hWnd; }
 
 	[[nodiscard]] const CShareData* GetShareDataPtr() const { return &m_cShareData; }
+
+protected:
+	virtual bool InitializeProcess();
+	virtual bool MainLoop() = 0;
+	virtual void OnExitProcess() = 0;
+
+	void			SetMainWindow(HWND hwnd){ m_hWnd = hwnd; }
+	CCommandLine& m_cCommandLine;
 
 private:
 	HINSTANCE	m_hInstance;

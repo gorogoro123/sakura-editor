@@ -110,7 +110,7 @@ CMutex& CShareData::GetMutexShareWork(){
 
 	@date 2018/06/01 仕様変更 https://github.com/sakura-editor/sakura/issues/29
 */
-bool CShareData::InitShareData()
+bool CShareData::InitShareData(LPCWSTR pszProfileName)
 {
 	MY_RUNNINGTIMER(cRunningTimer,L"CShareData::InitShareData" );
 
@@ -118,7 +118,6 @@ bool CShareData::InitShareData()
 
 	/* ファイルマッピングオブジェクト */
 	{
-		const auto pszProfileName = GetProfileName();
 		std::wstring strShareDataName = GSTR_SHAREDATA;
 		strShareDataName += pszProfileName;
 		m_hFileMap = ::CreateFileMapping(

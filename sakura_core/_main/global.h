@@ -162,5 +162,3 @@ struct SSearchOption{
 };
 
 HINSTANCE G_AppInstance();
-
-LPCWSTR		GetProfileName() noexcept;
