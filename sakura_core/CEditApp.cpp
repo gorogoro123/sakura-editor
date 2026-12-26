@@ -26,7 +26,7 @@ CEditApp::CEditApp() = default;
 
 CEditApp::~CEditApp() = default;
 
-void CEditApp::Create(HINSTANCE hInst, int nGroupId)
+void CEditApp::Create(HINSTANCE hInst, int nGroupId, CCommandLine& cCommandLine)
 {
 	m_hInst = hInst;
 
@@ -43,7 +43,7 @@ void CEditApp::Create(HINSTANCE hInst, int nGroupId)
 	m_pcSMacroMgr = std::make_unique<CSMacroMgr>();
 
 	//ウィンドウオブジェクトの作成
-	m_pcEditWnd = std::make_unique<CEditWnd>(*m_pcEditDoc);
+	m_pcEditWnd = std::make_unique<CEditWnd>(*m_pcEditDoc, cCommandLine);
 
 	//編集モード
 	m_pcAppMode = std::make_unique<CAppMode>(*m_pcEditDoc, *m_pcEditWnd);

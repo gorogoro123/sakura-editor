@@ -24,6 +24,7 @@ class CSMacroMgr;
 class CPropertyManager;
 class CGrepAgent;
 class CAppMode;
+class CCommandLine;
 
 //!エディタ部分アプリケーションクラス。CNormalProcess1個につき、1個存在。
 class CEditApp final : public TSingleton<CEditApp>{
@@ -32,7 +33,7 @@ class CEditApp final : public TSingleton<CEditApp>{
 	~CEditApp();
 
 public:
-	void Create(HINSTANCE hInst, int);
+	void Create(HINSTANCE hInst, int nGroupId, CCommandLine& cCommandLine);
 
 	bool OpenPropertySheet( int nPageNum );
 	bool OpenPropertySheetTypes( int nPageNum, CTypeConfig nSettingType );

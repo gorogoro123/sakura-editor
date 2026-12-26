@@ -54,6 +54,7 @@ class CViewFont;
 class CLogicPointEx;
 class CPrintPreview;
 class CDropTarget;
+class CCommandLine;
 
 //メインウィンドウ内コントロールID
 #define IDT_EDIT		455  // 20060128 aroka
@@ -91,7 +92,7 @@ private:
 	using WindowDcHolder = cxx::ResourceHolder<&::ReleaseDC>;
 
 public:
-	explicit CEditWnd(CEditDoc& cEditDoc);
+	explicit CEditWnd(CEditDoc& cEditDoc, CCommandLine& cCommandLine);
 	~CEditWnd() override;
 
 	// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- //
@@ -358,6 +359,8 @@ private:
 
 	//ドキュメント
 	CEditDoc& 		m_cEditDoc;
+
+	CCommandLine& m_cCommandLine;
 
 	//自ウィンドウ
 	HWND			m_hWnd = nullptr;
