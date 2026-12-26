@@ -178,12 +178,13 @@ LRESULT CALLBACK CEditWndProc(
 	return ::DefWindowProc( hwnd, uMsg, wParam, lParam );
 }
 
-CEditWnd::CEditWnd(CEditDoc& cEditDoc)
+CEditWnd::CEditWnd(CEditDoc& cEditDoc, CCommandLine& cCommandLine)
 : CDocListener(cEditDoc),
+ m_cCommandLine(cCommandLine),
  m_cEditDoc(cEditDoc),
  m_cToolbar(this),
  m_cStatusBar(cEditDoc, this)
-{
+ {
 	m_pShareData = &GetDllShareData();
 
 	// [0] - [3] まで作成・初期化していたものを[0]だけ作る。ほかは分割されるまで何もしない
@@ -415,7 +416,7 @@ void CEditWnd::_GetWindowRectForInit(CMyRect* rcResult, [[maybe_unused]] int nGr
 
 	/* ウィンドウサイズ指定 */
 	EditInfo fi;
-	CCommandLine::getInstance()->GetEditInfo(&fi);
+	m_cCommandLine.GetEditInfo(&fi);
 	if( fi.m_nWindowSizeX >= 0 ){
 		nWinCX = fi.m_nWindowSizeX;
 	}
@@ -607,7 +608,7 @@ void CEditWnd::_AdjustInMonitor(const STabGroupInfo& sTabGroupInfo)
 			cTypeOld = GetDocument()->m_cDocType.GetDocumentType();	// 現在のタイプ
 			{
 				EditInfo ei, mruei;
-				CCommandLine::getInstance()->GetEditInfo( &ei );
+				m_cCommandLine.GetEditInfo( &ei );
 				if( ei.m_szDocType[0] != '\0' ){
 					cTypeNew = CDocTypeManager().GetDocumentTypeOfExt( ei.m_szDocType );
 				}else{

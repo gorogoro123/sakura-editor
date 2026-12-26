@@ -146,7 +146,7 @@ bool CNormalProcess::InitializeProcess()
 	}
 	// CEditAppを作成
 	m_pcEditApp = CEditApp::getInstance();
-	m_pcEditApp->Create(GetProcessInstance(), nGroupId);
+	m_pcEditApp->Create(GetProcessInstance(), nGroupId, m_cCommandLine);
 	CEditDoc* pEditDoc = m_pcEditApp->GetDocument();
 	CEditWnd* pEditWnd = m_pcEditApp->GetEditWindow();
 	if( nullptr == pEditWnd->GetHwnd() ){
