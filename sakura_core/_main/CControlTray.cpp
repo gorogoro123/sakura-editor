@@ -54,6 +54,7 @@
 #include "config/system_constants.h"
 #include "config/app_constants.h"
 #include "env/CFileNameManager.h"
+#include "dlg/CDlgProfileMgr.h"
 
 #define ID_HOTKEY_TRAYMENU	0x1234
 
@@ -931,6 +932,20 @@ LRESULT CControlTray::DispatchEvent(
 
 	case MYWM_DEL_TYPESETTING:
 		return OnDelTypeSetting(wParam);
+
+	case MYWM_PROFILE:
+	{
+		CDlgProfileMgr profMgr;
+		if (profMgr.DoModal(G_AppInstance(), GetTrayHwnd(), 0)) {
+			WCHAR szOpt[MAX_PATH + 10];
+			auto_snprintf_s(szOpt, std::size(szOpt), L"-PROF=\"%s\"", profMgr.m_strProfileName.c_str());
+			SLoadInfo sLoadInfo;
+			sLoadInfo.cFilePath = L"";
+			sLoadInfo.eCharCode = CODE_DEFAULT;
+			sLoadInfo.bViewMode = false;
+			CControlTray::OpenNewEditor(GetTrayHwnd(), sLoadInfo, szOpt, false, nullptr, false);
+		}
+	}
 
 	default:
 		// タスクバーが再作成されたときは、トレイアイコンを再登録する

@@ -26,7 +26,6 @@
 #include "uiparts/CWaitCursor.h"
 #include "dlg/CDlgProperty.h"
 #include "dlg/CDlgCancel.h"// 2002/2/8 hor
-#include "dlg/CDlgProfileMgr.h"
 #include "doc/CDocReader.h"	//  Command_PROPERTY_FILE for _DEBUG
 #include "print/CPrintPreview.h"
 #include "io/CBinaryStream.h"
@@ -47,6 +46,7 @@
 #include "sakura_rc.h"
 #include "config/app_constants.h"
 #include "charset/CESI.h"
+#include "config/system_constants.h"
 
 /* 新規作成 */
 void CViewCommander::Command_FILENEW( )
@@ -681,16 +681,7 @@ void CViewCommander::Command_PROPERTY_FILE( )
 
 void CViewCommander::Command_PROFILEMGR( )
 {
-	CDlgProfileMgr profMgr;
-	if( profMgr.DoModal( G_AppInstance(), m_pCommanderView->GetHwnd(), 0 ) ){
-		WCHAR szOpt[MAX_PATH+10];
-		auto_snprintf_s( szOpt, std::size(szOpt), L"-PROF=\"%s\"", profMgr.m_strProfileName.c_str() );
-		SLoadInfo sLoadInfo;
-		sLoadInfo.cFilePath = L"";
-		sLoadInfo.eCharCode = CODE_DEFAULT;
-		sLoadInfo.bViewMode = false;
-		CControlTray::OpenNewEditor( m_pCommanderView->GetHwnd(), sLoadInfo, szOpt, false, nullptr, false );
-	}
+	SendMessageW(GetDllShareData().m_sHandles.m_hwndTray, MYWM_PROFILE, (WPARAM)0, (LPARAM)0);
 }
 
 /* ファイルの場所を開く */
