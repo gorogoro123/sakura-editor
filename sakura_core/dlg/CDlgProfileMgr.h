@@ -24,12 +24,12 @@ class CDlgProfileMgr final : public CDialog
 {
 public:
 	//! コマンドラインだけでプロファイルが確定するか調べる
-	static bool TrySelectProfile( CCommandLine* pcCommandLine ) noexcept;
+	bool TrySelectProfile() noexcept;
 
 	/*
 	||  Constructors
 	*/
-	CDlgProfileMgr();
+	CDlgProfileMgr(CCommandLine& cCommandLine);
 	/*
 	||  Attributes & Operations
 	*/
@@ -52,14 +52,16 @@ protected:
 	void	RenameProf();
 	void	SetDefaultProf(int index);
 	void	ClearDefaultProf();
+	bool IOProfSettings( SProfileSettings& settings, bool bWrite );
+
+	CCommandLine& m_cCommandLine;
+
 public:
 	std::wstring m_strProfileName;
 
-	static bool ReadProfSettings(SProfileSettings& settings);
-	static bool WriteProfSettings(SProfileSettings& settings);
+	bool ReadProfSettings(SProfileSettings& settings);
+	bool WriteProfSettings(SProfileSettings& settings);
+	std::filesystem::path GetProfileMgrFileName();
+	std::filesystem::path GetProfileDirectory(std::wstring_view name);
+	[[nodiscard]] std::wstring GetProfileMgrFileName(std::wstring_view name);
 };
-
-std::filesystem::path GetProfileMgrFileName();
-std::filesystem::path GetProfileDirectory(std::wstring_view name);
-
-[[nodiscard]] std::wstring GetProfileMgrFileName(std::wstring_view name);

@@ -84,9 +84,9 @@ bool CProcessFactory::ProfileSelect( HINSTANCE hInstance, LPCWSTR lpCmdLine )
 	m_cCommandLine.ParseCommandLine(lpCmdLine);
 
 	// コマンドラインオプションから起動プロファイルを判定する
-	bool profileSelected = CDlgProfileMgr::TrySelectProfile( &m_cCommandLine );
+	CDlgProfileMgr dlgProf(m_cCommandLine);
+	bool profileSelected = dlgProf.TrySelectProfile();
 	if( !profileSelected ){
-		CDlgProfileMgr dlgProf;
 		if( dlgProf.DoModal( hInstance, nullptr, 0 ) ){
 			m_cCommandLine.SetProfileName( dlgProf.m_strProfileName.c_str() );
 		}else{

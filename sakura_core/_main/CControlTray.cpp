@@ -935,7 +935,7 @@ LRESULT CControlTray::DispatchEvent(
 
 	case MYWM_PROFILE:
 	{
-		CDlgProfileMgr profMgr;
+		CDlgProfileMgr profMgr(m_cCommandLine);
 		if (profMgr.DoModal(G_AppInstance(), GetTrayHwnd(), 0)) {
 			WCHAR szOpt[MAX_PATH + 10];
 			auto_snprintf_s(szOpt, std::size(szOpt), L"-PROF=\"%s\"", profMgr.m_strProfileName.c_str());
